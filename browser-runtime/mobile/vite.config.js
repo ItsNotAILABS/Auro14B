@@ -1,8 +1,17 @@
 import {defineConfig} from 'vite';
-import {cpSync,mkdirSync,readdirSync} from 'node:fs';
+import {cpSync,mkdirSync,readdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
-import {dirname,join} from 'node:path';
+import {dirname,join,resolve} from 'node:path';
 const require=createRequire(import.meta.url);
 export default defineConfig({plugins:[{name:'local-onnx-runtime',buildStart(){
-const base=dirname(require.resolve('onnxruntime-web/package.json'));const dir=join(base,'dist');mkdirSync('public/wasm',{recursive:true});for(const name of readdirSync(dir)){if(/^ort-wasm.*\.(wasm|mjs)$/.test(name))cpSync(join(dir,name),join('public/wasm',name))}
+const runtimeRequire=createRequire(require.resolve('@huggingface/transformers'));
+const dir=dirname(runtimeRequire.resolve('onnxruntime-web'));
+mkdirSync('public/wasm',{recursive:true});
+const names=readdirSync(dir).filter(n=>/^ort-wasm.*\.(wasm|mjs)$/.test(n));
+if(!names.some(n=>n.endsWith('.wasm')))throw Error('ONNX WASM binaries not found: '+dir);
+for(const name of names)cpSync(join(dir,name),join('public/wasm',name))
+},closeBundle(){
+const dist=resolve('dist'),assets=readdirSync(join(dist,'assets')).map(n=>'/assets/'+n);
+const sw=join(dist,'sw.js');
+writeFileSync(sw,readFileSync(sw,'utf8').replace('/* PRECACHE */ []',JSON.stringify(['/', '/manifest.webmanifest','/icon.svg',...assets])));
 }}]});
