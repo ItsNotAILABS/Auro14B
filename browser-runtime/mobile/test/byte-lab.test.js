@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {bitPlanes} from '../src/byte-lab.js';
+test('bitplane transpose preserves arbitrary bytes and tail',()=>{for(let n=0;n<300;n++){const b=Uint8Array.from({length:n},(_,i)=>(i*71+n*31)%256);assert.deepEqual(bitPlanes(bitPlanes(b)),b)}});
+test('known bit pattern',()=>assert.deepEqual(bitPlanes(Uint8Array.of(1,1,1,1,1,1,1,1)),Uint8Array.of(255,0,0,0,0,0,0,0)));
