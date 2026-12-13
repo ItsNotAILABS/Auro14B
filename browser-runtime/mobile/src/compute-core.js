@@ -28,7 +28,7 @@ export function mountCore(host){
  const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');host.prepend(canvas);
  const ctx=canvas.getContext('2d',{alpha:false});if(!ctx){canvas.remove();return null}
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');let mode='idle',raf=0,visible=true,paused=false;
- function draw(t){if(!visible||document.hidden)return;const rect=host.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}paint(ctx,w,h,reduced.matches||paused?0:t,mode);if(!reduced.matches&&!paused)raf=requestAnimationFrame(draw)}
+ function draw(t){if(!visible||document.hidden)return;const rect=host.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}paint(ctx,w,h,reduced.matches||paused||mode==='running'?0:t,mode);if(!reduced.matches&&!paused&&mode!=='running')raf=requestAnimationFrame(draw)}
  function restart(){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
  const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;restart()});observer.observe(host);
  const resize=new ResizeObserver(restart);resize.observe(host);document.addEventListener('visibilitychange',restart);reduced.addEventListener('change',restart);restart();
