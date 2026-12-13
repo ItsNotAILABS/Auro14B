@@ -1,0 +1,4 @@
+# AURO Mobile Studio
+Local-first mobile web app in the existing AURO browser runtime family. Install via Safari Share > Add to Home Screen. No inference server or API key. Explicit Hub download loads compatible ONNX models; cached-only mode requests local_files_only. CPU/WASM fallback if GPU loading fails. Browser storage is subject to eviction. The import path supports flat compatible exports with ONNX files placed under onnx/. GGUF is not supported. Quantization selector loads an existing variant, not a new quantizer. Atomic byte laboratory is a reversible sample experiment, not a model quality or speed result. 
+## Run
+Node 22.12+; npm install; npm test; npm run dev. Production: npm run build; host dist on HTTPS at origin root. WebGPU availability, iOS memory limits and real offline reload need device testing. First navigation and model downloads require network; confirm offline chat in airplane mode after loading. No cloud fallback.
