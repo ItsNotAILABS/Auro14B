@@ -4,6 +4,8 @@ const $=id=>document.getElementById(id);
 const worker=new Worker(new URL('./model-worker.js',import.meta.url),{type:'module'});
 let active=null,busy=false,receipt=null,pending=null,ready=false;
 const CACHE='auro-import-v1';
+function addLocal(model,name){const opt=document.createElement('option');opt.value=model;opt.textContent=name+' (local)';opt.dataset.local='true';$('model').append(opt)}
+try{for(const m of JSON.parse(localStorage.getItem('auro-imports-v1')||'[]'))addLocal(m.model,m.name)}catch{}
 let messages=[];
 try{messages=JSON.parse(localStorage.getItem('auro-chat-v1')||'[]').filter(m=>['user','assistant'].includes(m.role)&&typeof m.content==='string').slice(-20)}catch{}
 function save(){try{localStorage.setItem('auro-chat-v1',JSON.stringify(messages.slice(-20)))}catch(e){$('status').textContent='Chat storage unavailable: '+e.message}}
@@ -51,8 +53,7 @@ $('import').onclick=()=>task(async()=>{
  if(files.some(f=>!/^[-\w.]+$/.test(f.name)||f.name==='.'||f.name==='..'))throw Error('Invalid filename');
  const model=name+'-'+crypto.randomUUID(),cache=await caches.open(CACHE),written=[];
  try{for(const f of files){const path='/models/'+model+'/'+(/\.onnx(?:_data|\.data)?$/.test(f.name)?'onnx/':'')+f.name;await cache.put(path,new Response(f,{headers:{'Content-Type':'application/octet-stream'}}));written.push(path)}
- const opt=document.createElement('option');opt.value=model;opt.textContent=name+' (local)';opt.dataset.local='true';$('model').append(opt);
- $('importStatus').textContent='Imported '+files.length+' files';await load({model,local:true})
+ $('importStatus').textContent='Imported '+files.length+' files';await load({model,local:true});addLocal(model,name);try{const list=JSON.parse(localStorage.getItem('auro-imports-v1')||'[]');list.push({model,name});localStorage.setItem('auro-imports-v1',JSON.stringify(list))}catch{}
  }catch(e){for(const path of written)await cache.delete(path);$('importStatus').textContent='Import/load failed: '+e.message;throw e}
 });
 $('offline').onclick=()=>task(()=>load({local:$('model').selectedOptions[0]?.dataset.local==='true'}));
