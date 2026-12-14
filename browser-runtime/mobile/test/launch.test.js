@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {starter,validateSource,extractSource,isolatedPreview} from '../src/launch.js';
+test('starter is a complete interactive app and escapes titles',()=>{const s=starter('<img src=x>');assert.equal(validateSource(s),s);assert.match(s,/&lt;img src=x&gt;/);assert.match(s,/onsubmit/);assert.match(s,/remove\.onclick/)});
+test('extract complete fenced source; reject truncated code',()=>{const s=starter('Test');assert.equal(extractSource('```html\n'+s+'\n```'),s);assert.throws(()=>extractSource('<!doctype html><html>'));assert.throws(()=>validateSource('x'.repeat(250001)))});
+test('preview policy precedes project scripts',()=>{const s=isolatedPreview(starter('Test'));assert.ok(s.indexOf('Content-Security-Policy')<s.indexOf('<script>'));assert.match(s,/connect-src 'none'/);assert.match(s,/form-action 'none'/)});
