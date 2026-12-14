@@ -75,7 +75,7 @@ async function load({model=$('model').value,download=false,local=false,installOn
  if(!local){
   if(active){await rpc('unload');active=null}
   // Release the old worker before installing. Download never creates an ONNX session.
-  worker.terminate();worker=createWorker();bindWorker();
+  worker?.terminate();worker=null;
   $('active').textContent=download?'Downloading…':'Checking files…';
   const cache=await caches.open(MODEL_CACHE);
   const pkg=await installModel({model,dtype,cache,allowNetwork:download,progress:reportProgress});
@@ -195,6 +195,6 @@ if(deviceMode().mobile){$('model').value=SAFE_MODEL;$('dtype').value='q8';$('bac
 render();renderWorkspace();persist();controls();tab('chat');storage().catch(()=>{});
 let hadController=!!navigator.serviceWorker?.controller;
 if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{ready=true;if(hadController)$('updateApp').hidden=false;hadController=true});navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(async reg=>{await navigator.serviceWorker.ready;ready=!!navigator.serviceWorker.controller;reg.update().catch(()=>{});if(!ready)$('status').textContent='Offline shell installed; reload to enable import.'}).catch(e=>$('status').textContent='Offline setup failed: '+e.message)}
-try{const last=JSON.parse(localStorage.getItem('auro.pending-model.v1')||localStorage.getItem('auro.last-model.v1')||'null');if(last&&Array.from($('model').options).some(o=>o.value===last.model)){$('model').value=last.model;$('dtype').value=last.dtype;$('backend').value=last.backend||'auto';$('active').textContent='Reload model';$('chatLoadStatus').textContent='Previous model selected. Load cached to resume, or Download & load to complete missing files.'}}catch{}
+try{const last=JSON.parse(localStorage.getItem('auro.pending-model.v1')||localStorage.getItem('auro.last-model.v1')||'null');if(last&&Array.from($('model').options).some(o=>o.value===last.model)){$('model').value=last.model;$('dtype').value=last.dtype;$('backend').value=last.backend||'auto';$('active').textContent='Reload model';$('chatLoadStatus').textContent='Previous model selected. Load installed model, or Download model to complete missing files.'}}catch{}
 
 try{const prior=JSON.parse(localStorage.getItem(JOURNAL)||'null');const phase=recoverPhase(prior);if(prior){$('runtimePhase').textContent=phase==='interrupted'?'Previous runtime interrupted':prior.phase;if(phase==='interrupted'){notice('The last session stopped during '+prior.phase+'. Your completed files remain available. Try the 135M recovery model or load your installed model explicitly.');$('model').value=SAFE_MODEL;$('dtype').value='q8';$('backend').value='wasm';$('active').textContent='Recovery model'}else if(phase==='resume-download'){notice('Previous download interrupted. Download again to reuse completed files.')}else if(prior.phase==='installed'){notice('Model installed. Open Model and tap Load installed model.')}}}catch{}
