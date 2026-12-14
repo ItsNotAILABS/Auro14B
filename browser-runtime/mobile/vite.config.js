@@ -1,5 +1,6 @@
 import {defineConfig} from 'vite';
 import {cpSync,mkdirSync,readdirSync,writeFileSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {dirname,join,resolve} from 'node:path';
 const require=createRequire(import.meta.url);
@@ -13,5 +14,6 @@ for(const name of names)cpSync(join(dir,name),join('public/wasm',name))
 },closeBundle(){
 const dist=resolve('dist'),assets=readdirSync(join(dist,'assets')).map(n=>'/assets/'+n);
 const sw=join(dist,'sw.js');
-writeFileSync(sw,readFileSync(sw,'utf8').replace('/* PRECACHE */ []',JSON.stringify(['/', '/manifest.webmanifest','/icon.svg',...assets])));
+const release=createHash('sha256').update(readFileSync(join(dist,'index.html'))).update(readFileSync(sw)).digest('hex').slice(0,16);
+writeFileSync(sw,readFileSync(sw,'utf8').replace('__AURO_RELEASE__',release).replace('/* PRECACHE */ []',JSON.stringify(['/', '/manifest.webmanifest','/icon.svg',...assets])));
 }}]});
