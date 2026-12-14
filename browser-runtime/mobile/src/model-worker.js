@@ -34,7 +34,7 @@ self.onmessage=async({data:d})=>{
  if(action==='generate'){
  const {pipe,...info}=current;
  const messages=d.messages;
- const n=Math.max(1,Math.min(128,Number(d.maxTokens)||64));
+ const n=Math.max(1,Math.min(768,Number(d.maxTokens)||64));
  const formatted=pipe.tokenizer.apply_chat_template(messages,{tokenize:false,add_generation_prompt:true});
  const encoded=pipe.tokenizer.encode(formatted,{add_special_tokens:false});
  if(encoded.length>1024)throw Error('Context exceeds mobile safety limit (1024 input tokens). Start a new chat.');
