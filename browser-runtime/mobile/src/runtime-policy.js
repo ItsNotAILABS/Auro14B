@@ -28,7 +28,7 @@ export async function installModel({model,dtype,cache,fetcher=fetch,progress=()=
   if((response.headers.get('content-type')||'').includes('text/html'))throw Error('Unexpected HTML: '+file);
   const total=Number(response.headers.get('content-length'))||0;let loaded=0,last=0;
   const stream=response.body.pipeThrough(new TransformStream({transform(chunk,controller){loaded+=chunk.byteLength;controller.enqueue(chunk);if(loaded-last>=1048576){last=loaded;progress({status:'downloading',file,loaded,total,progress:total?loaded/total*100:undefined})}},flush(){if(!loaded)throw Error('Empty download: '+file);if(total&&loaded!==total&&!response.headers.get('content-encoding'))throw Error('Incomplete download: '+file)}}));
-  const headers=new Headers(response.headers);headers.delete('content-encoding');headers.delete('content-length');
+  const headers=new Headers(response.headers);headers.delete('content-encoding');if(response.headers.get('content-encoding')||!total)headers.delete('content-length');
   await cache.put(url,new Response(stream,{headers,status:200}));
   hit=await cache.match(url);if(!hit)throw Error('Persistent storage did not retain '+file);await hit.body?.cancel();
   receipt.push({file,bytes:loaded,cached:false});progress({status:'saved',file,loaded,total:loaded,progress:100});
