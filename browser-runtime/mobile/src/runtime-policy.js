@@ -20,7 +20,7 @@ export async function installModel({model,dtype,cache,fetcher=fetch,progress=()=
  const files=modelFiles(model,dtype),receipt=[];
  for(const {file,url,optional} of files){
   let hit=await cache.match(url);
-  if(hit&&hit.status===200){await hit.body?.cancel();receipt.push({file,cached:true});progress({status:'saved',file,progress:100});continue}
+  if(hit&&hit.status===200){void hit.body?.cancel().catch(()=>{});receipt.push({file,cached:true});progress({status:'saved',file,progress:100});continue}
   if(!allowNetwork){if(optional)continue;throw Error('Not installed: '+file)}
   const response=await fetcher(url,{credentials:'omit'});
   if(optional&&response.status===404)continue;
@@ -30,7 +30,7 @@ export async function installModel({model,dtype,cache,fetcher=fetch,progress=()=
   const stream=response.body.pipeThrough(new TransformStream({transform(chunk,controller){loaded+=chunk.byteLength;controller.enqueue(chunk);if(loaded-last>=1048576){last=loaded;progress({status:'downloading',file,loaded,total,progress:total?loaded/total*100:undefined})}},flush(){if(!loaded)throw Error('Empty download: '+file);if(total&&loaded!==total&&!response.headers.get('content-encoding'))throw Error('Incomplete download: '+file)}}));
   const headers=new Headers(response.headers);headers.delete('content-encoding');if(response.headers.get('content-encoding')||!total)headers.delete('content-length');
   await cache.put(url,new Response(stream,{headers,status:200}));
-  hit=await cache.match(url);if(!hit)throw Error('Persistent storage did not retain '+file);await hit.body?.cancel();
+  hit=await cache.match(url);if(!hit)throw Error('Persistent storage did not retain '+file);void hit.body?.cancel().catch(()=>{});
   receipt.push({file,bytes:loaded,cached:false});progress({status:'saved',file,loaded,total:loaded,progress:100});
  }
  return {model,dtype,files:receipt,stage:'installed'};
