@@ -14,7 +14,7 @@ $('openModels').onclick=()=>tab('models');
 $('pauseCore').disabled=!core;$('captureCore').disabled=!core;
 $('pauseCore').onclick=()=>{const paused=core.toggle();$('pauseCore').textContent=paused?'Resume':'Pause';$('pauseCore').setAttribute('aria-label',paused?'Resume core animation':'Pause core animation')};
 $('captureCore').onclick=async()=>{try{const blob=await core.capture();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='auro-compute-core-4k.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){$('status').textContent=e.message}};
-function syncCore(){const mode=busy?'running':active?'ready':'idle';core?.setMode(mode);$('coreState').textContent=busy?'PROCESSING':active?'MODEL LOADED':'STANDBY';if(!active)$('speedMetric').textContent='—'}
+function syncCore(){const mode=busy?'running':active?'ready':'idle';core?.setMode(mode);$('coreState').textContent=busy?'PROCESSING':active?'MODEL LOADED':'STANDBY';if(!active)$('speedMetric').textContent='—';$('prompt').placeholder=active?'Message AURO':'Select a model to start chatting'}
 
 function addLocal(model,name){const opt=document.createElement('option');opt.value=model;opt.textContent=name+' (local)';opt.dataset.local='true';$('model').append(opt)}
 try{for(const m of JSON.parse(localStorage.getItem('auro-imports-v1')||'[]'))addLocal(m.model,m.name)}catch{}
@@ -43,8 +43,9 @@ worker.onmessage=({data:d})=>{if(!pending||d.id!==pending.id)return;
  const p=pending;pending=null;if(d.type==='error')p.reject(Error(d.error));else p.resolve(d);
 };
 worker.onerror=e=>{active=null;ready=false;const p=pending;pending=null;p?.reject(Error(e.message||'Worker stopped'));$('status').textContent='Worker stopped. Reload the app.';controls()};
-async function task(fn){if(busy)return;busy=true;controls();try{await fn()}catch(e){$('status').textContent=e.message;$('loadStatus').textContent=e.message}finally{busy=false;controls()}}
-function tab(id){document.body.dataset.screen=id;closeDrawer();document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!==id);document.querySelectorAll('[data-tab]').forEach(x=>(x.classList.toggle('selected',x.dataset.tab===id),x.setAttribute('aria-current',x.dataset.tab===id?'page':'false')))}
+function notice(text=''){const n=$('chatNotice');n.textContent=text;n.hidden=!text}
+async function task(fn){if(busy)return;busy=true;notice();controls();try{await fn()}catch(e){$('status').textContent=e.message;$('loadStatus').textContent=e.message;notice(e.message)}finally{busy=false;controls()}}
+function tab(id){document.body.dataset.screen=id;closeDrawer();document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!==id);document.querySelectorAll('[data-tab]').forEach(x=>(x.classList.toggle('selected',x.dataset.tab===id),x.setAttribute('aria-current',x.dataset.tab===id?'page':'false')));if(id==='chat')requestAnimationFrame(()=>scrollChat(true))}
 document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>tab(x.dataset.tab));
 async function load({model=$('model').value,download=false,local=false}={}){
  active=null;$('active').textContent='Loading model…';$('progress').value=0;
@@ -55,7 +56,7 @@ async function load({model=$('model').value,download=false,local=false}={}){
 $('download').onclick=()=>task(()=>load({download:true}));
 $('offline').onclick=()=>task(()=>load());
 $('unload').onclick=()=>task(async()=>{await rpc('unload');active=null;$('active').textContent='Choose a model';$('loadStatus').textContent='Model released; cache retained'});
-function applyChat(change){state=updateWorkspace(state,state.active,change);messages=current().messages.slice();persist();render();tab('chat')}
+function applyChat(change){notice();state=updateWorkspace(state,state.active,change);messages=current().messages.slice();persist();render();tab('chat')}
 function beginChat(){if(busy)return;try{applyChat(newChat(current(),crypto.randomUUID()));$('prompt').value='';$('prompt').focus()}catch(e){$('status').textContent=e.message}}
 $('clear').onclick=beginChat;$('sidebarNew').onclick=beginChat;
 function renderHistory(){const host=$('chatHistory');host.replaceChildren();for(const chat of searchChats(current(),$('chatSearch').value)){
