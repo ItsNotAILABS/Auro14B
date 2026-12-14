@@ -1,6 +1,7 @@
+import {modelPolicy} from './runtime-policy.js';
 import {env,pipeline,TextStreamer} from '@huggingface/transformers';
 env.useBrowserCache=true;
-env.allowLocalModels=false;
+env.allowLocalModels=true;
 env.allowRemoteModels=false;
 env.localModelPath='/models/';
 env.backends.onnx.wasm.wasmPaths='/wasm/';
@@ -16,18 +17,19 @@ self.onmessage=async({data:d})=>{
  if(action==='unload'){await release();send(id,'done');return}
  if(action==='load'){
  await release();
- const {model,dtype,backend,download,local}=d;
+ const {model,dtype,backend,download,local,mobile}=d;
  if(!/^[\w-]+(?:\/[\w.-]+)?$/.test(model)||!['q4','q8','fp32'].includes(dtype)||!['auto','webgpu','wasm'].includes(backend))throw Error('Invalid model settings');
- env.allowRemoteModels=!local;env.allowLocalModels=!!local;
- const devices=backend==='auto'?(navigator.gpu?['webgpu','wasm']:['wasm']):[backend];
+ const policy=modelPolicy({local,download,backend,mobile,gpu:!!navigator.gpu});
+ env.allowRemoteModels=policy.allowRemoteModels;env.allowLocalModels=policy.allowLocalModels;
+ const devices=policy.devices;
  let last;
  for(const device of devices){
   try{const t=performance.now();
-   const pipe=await pipeline('text-generation',model,{device,dtype,local_files_only:!download||local,progress_callback:p=>send(id,'progress',{progress:p})});
+   const pipe=await pipeline('text-generation',model,{device,dtype,local_files_only:policy.local_files_only,progress_callback:p=>send(id,'progress',{progress:p})});
    current={pipe,model,dtype,device,loadMs:performance.now()-t,local:!!local};break;
   }catch(e){last=e;send(id,'notice',{notice:device+' load failed: '+e.message})}
  }
- if(!current)throw last||Error('No backend available');
+ if(!current){if(policy.local_files_only&&/not found locally|local_files_only|missing/i.test(String(last)))throw Error('This model or precision is not fully cached. Choose Download & load once while online. Existing complete files are reused.');throw last||Error('No backend available')}
  const {pipe,...info}=current;send(id,'done',{info});return;
  }
  if(!current)throw Error('Load a model first');
@@ -49,5 +51,5 @@ self.onmessage=async({data:d})=>{
  }
  throw Error('Unknown action');
  }catch(e){send(id,'error',{error:String(e?.message||e)})}
- finally{busy=false;env.allowRemoteModels=false}
+ finally{busy=false;env.allowRemoteModels=false;env.allowLocalModels=true}
 };
