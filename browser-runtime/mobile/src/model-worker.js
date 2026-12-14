@@ -25,7 +25,7 @@ self.onmessage=async({data:d})=>{
  let last;
  for(const device of devices){
   try{const t=performance.now();send(id,'phase',{phase:'initializing',device});
-   const pipe=await pipeline('text-generation',model,{device,dtype,local_files_only:policy.local_files_only,progress_callback:p=>send(id,'progress',{progress:p})});
+   const pipe=await pipeline('text-generation',model,{device,dtype,local_files_only:policy.local_files_only});
    try{send(id,'phase',{phase:'checking',device});send(id,'notice',{notice:'Checking local generation…'});const prompt=pipe.tokenizer.apply_chat_template([{role:'user',content:'Hello'}],{tokenize:false,add_generation_prompt:true});const result=await pipe(prompt,{max_new_tokens:1,do_sample:false,return_full_text:false});if(typeof result?.[0]?.generated_text!=='string')throw Error('Local generation self-check failed');}catch(e){await pipe.dispose();throw e}
    current={pipe,model,dtype,device,loadMs:performance.now()-t,local:!!local,selfCheck:true,mobile:!!mobile};break;
   }catch(e){last=e;send(id,'notice',{notice:device+' load failed: '+e.message})}
