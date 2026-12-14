@@ -10,7 +10,16 @@ const worker=new Worker(new URL('./model-worker.js',import.meta.url),{type:'modu
 let active=null,busy=false,receipt=null,pending=null,ready=false;
 const CACHE='auro-import-v1';
 let core=null;try{core=mountCore($('computeCore'))}catch(e){console.warn('Compute sculpture unavailable',e)}
-$('openModels').onclick=()=>tab('models');
+const panels={chatModels:'openModels',chatTools:'toolsToggle',attachMenu:'attachKnowledge'};
+function showPanel(id){for(const [panel,button] of Object.entries(panels)){const open=panel===id&&$(panel).hidden;$(panel).hidden=!open;$(button).setAttribute('aria-expanded',String(open))}}
+function syncPicker(){const target=$('chatModelSelect');target.replaceChildren(...Array.from($('model').options,o=>o.cloneNode(true)));target.value=$('model').value;$('chatPrecision').value=$('dtype').value;$('chatBackend').value=$('backend').value}
+$('openModels').onclick=()=>{if($('chatModels').hidden)syncPicker();showPanel('chatModels')};
+$('closeModels').onclick=()=>showPanel(null);
+$('chatManage').onclick=()=>tab('models');
+function composerLoad(download){if(busy)return;const model=$('chatModelSelect').value;$('model').value=model;$('dtype').value=$('chatPrecision').value;$('backend').value=$('chatBackend').value;const local=$('model').selectedOptions[0]?.dataset.local==='true';task(()=>load({model,download:download&&!local,local}))}
+$('chatLoad').onclick=()=>composerLoad(true);$('chatCached').onclick=()=>composerLoad(false);
+$('updateApp').onclick=()=>{if(!busy)location.reload()};
+
 $('pauseCore').disabled=!core;$('captureCore').disabled=!core;
 $('pauseCore').onclick=()=>{const paused=core.toggle();$('pauseCore').textContent=paused?'Resume':'Pause';$('pauseCore').setAttribute('aria-label',paused?'Resume core animation':'Pause core animation')};
 $('captureCore').onclick=async()=>{try{const blob=await core.capture();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='auro-compute-core-4k.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){$('status').textContent=e.message}};
@@ -27,7 +36,7 @@ function persist(){try{localStorage.setItem('auro-studio-v1',JSON.stringify(stat
 function save(){state=updateWorkspace(state,state.active,{messages});persist();renderHistory()}
 function bubble(m){const el=document.createElement('div');el.className='message '+m.role;const label=document.createElement('small');label.textContent=m.role==='user'?'You':'AURO';const body=document.createElement('div');body.textContent=m.content;el.append(label,body);$('messages').append(el);return body}
 function render(){$('messages').replaceChildren();messages.forEach(bubble);$('welcome').hidden=messages.length>0;renderHistory();scrollChat(true)}
-function controls(){for(const id of ['download','offline','import','unload','clear','workspaceSelect','workspaceCreate','workspaceDelete','noteAdd','noteRemove','workspaceExport','workspaceImport','sidebarNew','chatSearch'])if($(id))$(id).disabled=busy;$('send').disabled=busy||!active;$('benchmark').disabled=busy||!active;$('export').disabled=!receipt;syncCore();document.querySelectorAll('#chatHistory button').forEach(b=>b.disabled=busy)}
+function controls(){for(const id of ['download','offline','import','unload','clear','workspaceSelect','workspaceCreate','workspaceDelete','noteAdd','noteRemove','workspaceExport','workspaceImport','sidebarNew','chatSearch','chatLoad','chatCached','chatModelSelect','chatPrecision','chatBackend','chatAttachFiles','attachFileAction','updateApp'])if($(id))$(id).disabled=busy;$('send').disabled=busy||!active;$('benchmark').disabled=busy||!active;$('export').disabled=!receipt;syncCore();document.querySelectorAll('#chatHistory button').forEach(b=>b.disabled=busy)}
 function rpc(action,args={},onChunk){
  if(pending)return Promise.reject(Error('Worker busy'));
  return new Promise((resolve,reject)=>{
@@ -37,25 +46,24 @@ function rpc(action,args={},onChunk){
  });
 }
 worker.onmessage=({data:d})=>{if(!pending||d.id!==pending.id)return;
- if(d.type==='progress'){const p=d.progress;$('loadStatus').textContent=[p.status,p.file,p.progress==null?'':Math.round(p.progress)+'%'].filter(Boolean).join(' · ');$('progress').value=p.progress||0;return}
- if(d.type==='notice'){$('loadStatus').textContent=d.notice;return}
+ if(d.type==='progress'){const p=d.progress;$('loadStatus').textContent=[p.status,p.file,p.progress==null?'':Math.round(p.progress)+'%'].filter(Boolean).join(' · ');$('progress').value=p.progress||0;$('chatProgress').hidden=false;$('chatProgress').value=p.progress||0;$('chatLoadStatus').textContent=$('loadStatus').textContent;return}
+ if(d.type==='notice'){$('loadStatus').textContent=d.notice;$('chatLoadStatus').textContent=d.notice;return}
  if(d.type==='chunk'){pending.onChunk?.(d.text);return}
  const p=pending;pending=null;if(d.type==='error')p.reject(Error(d.error));else p.resolve(d);
 };
 worker.onerror=e=>{active=null;ready=false;const p=pending;pending=null;p?.reject(Error(e.message||'Worker stopped'));$('status').textContent='Worker stopped. Reload the app.';controls()};
 function notice(text=''){const n=$('chatNotice');n.textContent=text;n.hidden=!text}
-async function task(fn){if(busy)return;busy=true;notice();controls();try{await fn()}catch(e){$('status').textContent=e.message;$('loadStatus').textContent=e.message;notice(e.message)}finally{busy=false;controls()}}
-function tab(id){document.body.dataset.screen=id;closeDrawer();document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!==id);document.querySelectorAll('[data-tab]').forEach(x=>(x.classList.toggle('selected',x.dataset.tab===id),x.setAttribute('aria-current',x.dataset.tab===id?'page':'false')));if(id==='chat')requestAnimationFrame(()=>scrollChat(true))}
+async function task(fn){if(busy)return;busy=true;notice();controls();try{await fn()}catch(e){$('status').textContent=e.message;$('loadStatus').textContent=e.message;$('chatLoadStatus').textContent=e.message;notice(e.message)}finally{busy=false;controls()}}
+function tab(id){document.body.dataset.screen=id;closeDrawer();showPanel(null);document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!==id);document.querySelectorAll('[data-tab]').forEach(x=>(x.classList.toggle('selected',x.dataset.tab===id),x.setAttribute('aria-current',x.dataset.tab===id?'page':'false')));if(id==='chat')requestAnimationFrame(()=>scrollChat(true))}
 document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>tab(x.dataset.tab));
 async function load({model=$('model').value,download=false,local=false}={}){
- active=null;$('active').textContent='Loading model…';$('progress').value=0;
+ active=null;$('active').textContent='Loading…';$('progress').value=0;$('chatProgress').value=0;$('chatProgress').hidden=false;$('chatLoadStatus').textContent=download?'Downloading model files…':'Loading cached model…';
  try{const r=await rpc('load',{model,dtype:$('dtype').value,backend:$('backend').value,download,local});
- active=r.info;$('active').textContent=active.model.split('/').at(-1)+' · '+active.dtype;$('loadStatus').textContent='Loaded in '+Math.round(active.loadMs)+' ms';$('progress').value=100;$('status').textContent='On-device inference active';tab('chat');
- }catch(e){$('active').textContent='Choose a model';throw e}
+ active=r.info;$('active').textContent=active.model.split('/').at(-1).replace(/-Instruct$/,'')+' · '+active.dtype;$('active').title=active.model;try{localStorage.setItem('auro.last-model.v1',JSON.stringify({model:active.model,dtype:active.dtype,backend:$('backend').value,local:active.local}))}catch{}$('loadStatus').textContent='Loaded in '+Math.round(active.loadMs)+' ms';$('progress').value=100;$('chatProgress').value=100;$('chatLoadStatus').textContent='Model loaded';$('status').textContent='On-device inference active';tab('chat');
+ }catch(e){$('active').textContent='Model';throw e}
 }
-$('download').onclick=()=>task(()=>load({download:true}));
-$('offline').onclick=()=>task(()=>load());
-$('unload').onclick=()=>task(async()=>{await rpc('unload');active=null;$('active').textContent='Choose a model';$('loadStatus').textContent='Model released; cache retained'});
+
+$('unload').onclick=()=>task(async()=>{await rpc('unload');active=null;try{localStorage.removeItem('auro.last-model.v1')}catch{};$('active').textContent='Model';$('loadStatus').textContent='Model released; cache retained'});
 function applyChat(change){notice();state=updateWorkspace(state,state.active,change);messages=current().messages.slice();persist();render();tab('chat')}
 function beginChat(){if(busy)return;try{applyChat(newChat(current(),crypto.randomUUID()));$('prompt').value='';$('prompt').focus()}catch(e){$('status').textContent=e.message}}
 $('clear').onclick=beginChat;$('sidebarNew').onclick=beginChat;
@@ -69,10 +77,12 @@ function renderHistory(){const host=$('chatHistory');host.replaceChildren();for(
 function openDrawer(){document.body.classList.add('drawer-open');$('drawerBackdrop').hidden=false;$('menuToggle').setAttribute('aria-expanded','true');$('closeDrawer').focus()}
 function closeDrawer(){const was=document.body.classList.contains('drawer-open');document.body.classList.remove('drawer-open');$('drawerBackdrop').hidden=true;$('menuToggle').setAttribute('aria-expanded','false');if(was)$('menuToggle').focus()}
 $('menuToggle').onclick=openDrawer;$('closeDrawer').onclick=closeDrawer;$('drawerBackdrop').onclick=closeDrawer;
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();showPanel(null)}});
 $('chatSearch').oninput=renderHistory;
-$('toolsToggle').onclick=()=>{const panel=$('chatTools');panel.hidden=!panel.hidden;$('toolsToggle').setAttribute('aria-expanded',String(!panel.hidden))};
-$('attachKnowledge').onclick=()=>tab('workspace');
+$('toolsToggle').onclick=()=>showPanel('chatTools');
+$('attachKnowledge').onclick=()=>showPanel('attachMenu');
+$('attachFileAction').onclick=()=>$('chatAttachFiles').click();
+$('chatAttachFiles').onchange=()=>task(async()=>{const input=$('chatAttachFiles');const files=Array.from(input.files);if(!files.length)return;try{if(current().notes.length+files.length>64||files.some(f=>f.size>40000))throw Error('Maximum 64 notes and 40 KB per file');const notes=[];for(const f of files){const t=await f.text();if(t.includes('\0'))throw Error('Only text and code files are supported');notes.push({id:crypto.randomUUID(),name:f.name,text:t})}state=updateWorkspace(state,state.active,{notes:[...current().notes,...notes]});persist();renderWorkspace();$('useNotes').checked=true;showPanel(null);notice(notes.length+' file(s) saved to workspace. Relevant excerpts will be used in chat.')}finally{input.value=''}});
 function scrollChat(force=false){const el=$('chatScroll');if(force||el.scrollHeight-el.scrollTop-el.clientHeight<160)el.scrollTop=el.scrollHeight}
 $('prompt').oninput=()=>{$('prompt').style.height='auto';$('prompt').style.height=Math.min(160,$('prompt').scrollHeight)+'px'};
 
@@ -143,4 +153,6 @@ for(const m of featured){
 }
 
 render();renderWorkspace();persist();controls();tab('chat');storage().catch(()=>{});
-if('serviceWorker'in navigator){navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{ready=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>ready=true);if(!ready)$('status').textContent='Offline shell installed; reload to enable import.'}).catch(e=>$('status').textContent='Offline setup failed: '+e.message)}
+let hadController=!!navigator.serviceWorker?.controller;
+if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{ready=true;if(hadController)$('updateApp').hidden=false;hadController=true});navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(async reg=>{await navigator.serviceWorker.ready;ready=!!navigator.serviceWorker.controller;reg.update().catch(()=>{});if(!ready)$('status').textContent='Offline shell installed; reload to enable import.'}).catch(e=>$('status').textContent='Offline setup failed: '+e.message)}
+try{const last=JSON.parse(localStorage.getItem('auro.last-model.v1')||'null');if(last&&Array.from($('model').options).some(o=>o.value===last.model)){$('model').value=last.model;$('dtype').value=last.dtype;$('backend').value=last.backend||'auto';$('active').textContent='Reload model';$('chatLoadStatus').textContent='Last used model selected. Load cached to resume without downloading again.'}}catch{}
