@@ -11,7 +11,7 @@ export function starter(name){
 export function isolatedPreview(source){
  validateSource(source);
  const policy='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; connect-src \'none\'; form-action \'none\'; base-uri \'none\'">';
- return source.replace(/^(\s*<!doctype html>\s*<html(?:\s[^>]*)?>)/i,'$1'+policy);
+ return source.replace(/^(\s*<!doctype html>)/i,'$1'+policy);
 }
 export function mountLaunch({tab,task,rpc,getActive,isBusy,record}){
  const section=document.createElement('section');section.id='launch';section.className='screen';section.hidden=true;
