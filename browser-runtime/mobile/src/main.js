@@ -1,4 +1,5 @@
 import './style.css';
+import {mountLaunch} from './launch.js';
 import {mountCore} from './compute-core.js';
 import {renderBenchmark} from './benchmark-view.js';
 import {inspectFile} from './byte-lab.js';
@@ -105,5 +106,6 @@ $('noteAdd').onclick=()=>task(async()=>{const files=Array.from($('noteFile').fil
 $('noteRemove').onclick=()=>task(async()=>{state=updateWorkspace(state,state.active,{notes:current().notes.filter(n=>n.id!==$('noteSelect').value)});persist();renderWorkspace()});
 $('workspaceExport').onclick=()=>exportJson(state,'auro-studio.json');
 $('workspaceImport').onclick=()=>task(async()=>{const f=$('restoreFile').files[0];if(!f||f.size>5000000)throw Error('Select a studio JSON export under 5 MB');const raw=JSON.parse(await f.text());if(raw.schema!=='auro.workspace.v1')throw Error('Wrong schema');const restored=normalize(raw);if(!restored.active)throw Error('No workspace in export');if(!confirm('Replace all local workspaces with this export?'))return;state=restored;switchWorkspace()});
+mountLaunch({tab,task,rpc,getActive:()=>active,isBusy:()=>busy,record:r=>{state=appendReceipt(state,r);persist();renderWorkspace()}});
 render();renderWorkspace();controls();tab('chat');storage().catch(()=>{});
 if('serviceWorker'in navigator){navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{ready=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>ready=true);if(!ready)$('status').textContent='Offline shell installed; reload to enable import.'}).catch(e=>$('status').textContent='Offline setup failed: '+e.message)}
