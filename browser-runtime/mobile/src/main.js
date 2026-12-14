@@ -1,5 +1,6 @@
 import './style.css';
 import {mountCore} from './compute-core.js';
+import {renderBenchmark} from './benchmark-view.js';
 import {inspectFile} from './byte-lab.js';
 import {normalize,addWorkspace,updateWorkspace,deleteWorkspace,retrieve,appendReceipt} from './workspace.js';
 const $=id=>document.getElementById(id);
@@ -75,6 +76,7 @@ $('benchmark').onclick=()=>task(async()=>{
  const tokens=Math.max(8,Math.min(128,Number($('tokens').value)||32)),prompt='Explain how a hash function works in three concise sentences.';
  const rows=[];$('results').replaceChildren();
  for(let i=0;i<3;i++){const r=await rpc('generate',{messages:[{role:'user',content:prompt}],maxTokens:tokens});rows.push(r.info);const el=document.createElement('div');el.className='result';el.textContent='Trial '+(i+1)+' · '+r.info.generatedTokens+' tokens · '+r.info.tokensPerSecond.toFixed(2)+' t/s · '+Math.round(r.info.elapsedMs)+' ms';$('results').append(el)}
+ renderBenchmark($('results'),rows);
  receipt={schema:'auro.mobile.bench.v1',at:new Date().toISOString(),model:active,prompt,maxNewTokens:tokens,trials:rows,meanTokensPerSecond:rows.reduce((s,r)=>s+r.tokensPerSecond,0)/rows.length,scope:'generation only; not a model quality benchmark'};
  state=appendReceipt(state,receipt);persist();renderWorkspace();$('speedMetric').textContent=receipt.meanTokensPerSecond.toFixed(1)+' tok/s';$('status').textContent='Benchmark completed';
 });
