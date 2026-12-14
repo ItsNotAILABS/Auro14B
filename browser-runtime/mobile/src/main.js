@@ -7,8 +7,7 @@ import {renderBenchmark} from './benchmark-view.js';
 import {inspectFile} from './byte-lab.js';
 import {normalize,addWorkspace,updateWorkspace,deleteWorkspace,retrieve,appendReceipt} from './workspace.js';
 const $=id=>document.getElementById(id);
-let worker;function createWorker(){return new Worker(new URL('./model-worker.js',import.meta.url),{type:'module'})}
-worker=createWorker();
+let worker=null;function createWorker(){return new Worker(new URL('./model-worker.js',import.meta.url),{type:'module'})}
 function deviceMode(){const d=classifyDevice({width:innerWidth,touch:navigator.maxTouchPoints>0,coarse:matchMedia('(pointer:coarse)').matches,standalone:matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ua:navigator.userAgent});document.documentElement.dataset.device=d.mobile?'mobile':'desktop';document.documentElement.dataset.compact=String(d.compact);document.documentElement.dataset.standalone=String(d.standalone);return d}
 deviceMode();addEventListener('resize',deviceMode);
 let active=null,busy=false,receipt=null,pending=null,ready=false,modelJob=null;
@@ -46,6 +45,7 @@ function render(){$('messages').replaceChildren();messages.forEach(bubble);$('we
 function controls(){for(const id of ['download','offline','import','unload','clear','workspaceSelect','workspaceCreate','workspaceDelete','noteAdd','noteRemove','workspaceExport','workspaceImport','sidebarNew','chatSearch','chatLoad','chatCached','chatModelSelect','chatPrecision','chatBackend','chatAttachFiles','attachFileAction','attachPhotoAction','attachCameraAction','updateApp'])if($(id))$(id).disabled=busy;$('send').disabled=busy||!active;$('benchmark').disabled=busy||!active;$('export').disabled=!receipt;syncCore();document.querySelectorAll('#chatHistory button').forEach(b=>b.disabled=busy)}
 function rpc(action,args={},onChunk){
  if(pending)return Promise.reject(Error('Worker busy'));
+ if(!worker){worker=createWorker();bindWorker()}
  return new Promise((resolve,reject)=>{
   const id=crypto.randomUUID();
   pending={id,resolve,reject,onChunk};
@@ -57,10 +57,9 @@ function bindWorker(){worker.onmessage=({data:d})=>{if(!pending||d.id!==pending.
  if(d.type==='phase'){checkpoint(d.phase,{device:d.device});$('chatLoadStatus').textContent=d.phase==='checking'?'Testing local inference…':d.phase==='initializing'?'Initializing '+d.device.toUpperCase()+' session…':'Generating locally…';return}
  if(d.type==='notice'){$('loadStatus').textContent=d.notice;$('chatLoadStatus').textContent=d.notice;return}
  if(d.type==='chunk'){pending.onChunk?.(d.text);return}
- const p=pending;pending=null;if(d.type==='error')p.reject(Error(d.error));else p.resolve(d);
+ const p=pending;pending=null;if(d.type==='error'){checkpoint('failed',{error:d.error});p.reject(Error(d.error))}else{if(active&&modelJob?.phase==='generating')checkpoint('ready');p.resolve(d)}
 };
-worker.onerror=e=>{e.preventDefault();checkpoint('failed',{error:e.message||'Worker stopped'});active=null;const p=pending;pending=null;worker.terminate();worker=createWorker();bindWorker();$('active').textContent='Model';p?.reject(Error('Model runtime stopped. Try 4-bit and CPU; your chats and completed downloads are retained.'));notice('Model runtime restarted. Load a cached model to continue.');controls()};}
-bindWorker();
+worker.onerror=e=>{e.preventDefault();checkpoint('failed',{error:e.message||'Worker stopped'});active=null;const p=pending;pending=null;worker?.terminate();worker=null;$('active').textContent='Model';p?.reject(Error('Model runtime stopped. Try the 135M recovery model and CPU; your chats and completed downloads are retained.'));notice('Model runtime restarted. Load a cached model to continue.');controls()};}
 function notice(text=''){const n=$('chatNotice');n.textContent=text;n.hidden=!text}
 async function task(fn){if(busy)return;busy=true;notice();controls();try{await fn()}catch(e){$('status').textContent=e.message;$('loadStatus').textContent=e.message;$('chatLoadStatus').textContent=e.message;notice(e.message)}finally{busy=false;controls()}}
 function tab(id){document.body.dataset.screen=id;closeDrawer();showPanel(null);document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!==id);document.querySelectorAll('[data-tab]').forEach(x=>(x.classList.toggle('selected',x.dataset.tab===id),x.setAttribute('aria-current',x.dataset.tab===id?'page':'false')));if(id==='chat')requestAnimationFrame(()=>scrollChat(true))}
@@ -91,7 +90,7 @@ async function load({model=$('model').value,download=false,local=false,installOn
  }catch(e){checkpoint('failed',{error:String(e.message||e)});$('active').textContent='Model';throw e}
 }
 
-$('unload').onclick=()=>task(async()=>{await rpc('unload');active=null;try{localStorage.removeItem('auro.last-model.v1');localStorage.removeItem('auro.pending-model.v1')}catch{};$('active').textContent='Model';$('loadStatus').textContent='Model released; cache retained'});
+$('unload').onclick=()=>task(async()=>{if(worker)await rpc('unload');worker?.terminate();worker=null;active=null;try{localStorage.removeItem('auro.last-model.v1');localStorage.removeItem('auro.pending-model.v1')}catch{};checkpoint('inactive');$('active').textContent='Model';$('loadStatus').textContent='Model released; cache retained'});
 function applyChat(change){clearAttachments();notice();state=updateWorkspace(state,state.active,change);messages=current().messages.slice();persist();render();tab('chat')}
 function beginChat(){if(busy)return;try{applyChat(newChat(current(),crypto.randomUUID()));$('prompt').value='';$('prompt').focus()}catch(e){$('status').textContent=e.message}}
 $('clear').onclick=beginChat;$('sidebarNew').onclick=beginChat;
