@@ -1,0 +1,30 @@
+name: AURO real browser inference
+on:
+  push:
+    branches: [feature/auro-mobile-studio]
+    paths: ['browser-runtime/mobile/**', '.github/workflows/auro-real-inference.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: browser-runtime/mobile
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test && npm run build
+      - run: CHROME_BIN="$(command -v google-chrome || command -v chromium)" npm run certify:browser
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: auro-real-inference-receipt
+          path: browser-runtime/mobile/dist/runtime-certification.json
