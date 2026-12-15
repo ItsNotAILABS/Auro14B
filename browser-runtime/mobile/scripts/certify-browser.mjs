@@ -12,7 +12,7 @@ let browser,page;
 const receipt={schema:'auro.browser-inference.v1',model:SAFE_MODEL,dtype:'q8',device:'wasm',browser:'Chromium mobile viewport (not iOS WebKit)',trials:[]};
 try{
  for(let i=0;i<60;i++){try{if((await fetch(url)).ok)break}catch{}if(i===59)throw Error('Preview server unavailable');await delay(250)}
- browser=await puppeteer.launch({args:chromium.args,executablePath:await chromium.executablePath(),headless:true});
+ browser=await puppeteer.launch({args:[...chromium.args.filter(a=>a!=='--single-process'),'--disable-dev-shm-usage'],executablePath:await chromium.executablePath(),headless:true});
  page=await browser.newPage();
  await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:1});
  page.on('pageerror',e=>console.error('PAGE ERROR',e.message));
@@ -31,7 +31,7 @@ try{
  console.log('CERTIFY: initialize from persistent cache');
  await page.click('#chatCached');await wait('ready');
  await page.waitForFunction(()=>!document.querySelector('#send').disabled,{timeout:15000});
- async function generate(prompt){await page.type('#prompt',prompt);await page.click('#send');await page.waitForFunction(()=>!document.querySelector('#send').disabled&&document.querySelectorAll('#messages .assistant').length>0,{timeout:180000});
+ async function generate(prompt){const count=await page.$eval('#messages .assistant',els=>els.length);await page.type('#prompt',prompt);await page.click('#send');await page.waitForFunction(count=>!document.querySelector('#send').disabled&&document.querySelectorAll('#messages .assistant').length>count,{timeout:180000},count);
  const output=await page.$eval('#messages .assistant:last-child div',e=>e.textContent);assert.ok(output.trim().length>0,'No generated text');
  const evidence=await page.evaluate(()=>JSON.parse(localStorage.getItem('auro-studio-v1')).receipts.filter(x=>x.schema==='auro.generation.v1').at(-1));
  assert.ok(evidence?.generatedTokens>0,'No actual generated tokens');receipt.trials.push({prompt,output:output.slice(0,500),tokens:evidence.generatedTokens,elapsedMs:evidence.elapsedMs});console.log('CERTIFY: generation',JSON.stringify(receipt.trials.at(-1)))}
