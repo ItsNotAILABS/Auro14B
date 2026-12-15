@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "vite": "7.3.6",
-    "@sparticuz/chromium": "158.0.1",
-    "puppeteer-core": "25.18.1"
+    "@sparticuz/chromium": "131.0.1",
+    "puppeteer-core": "23.8.0"
   }
 }
