@@ -48,7 +48,8 @@ function rpc(action,args={},onChunk){
  if(!worker){worker=createWorker();bindWorker()}
  return new Promise((resolve,reject)=>{
   const id=crypto.randomUUID();
-  pending={id,resolve,reject,onChunk};
+  const timer=setTimeout(()=>{if(pending?.id!==id)return;pending=null;worker?.terminate();worker=null;active=null;checkpoint('failed',{error:'Runtime deadline exceeded'});$('active').textContent='Model';reject(Error('Local runtime timed out. Your installed weights were retained.'));},action==='load'?180000:120000);
+  pending={id,resolve,reject,onChunk,timer};
   worker.postMessage({id,action,...args,mobile:deviceMode().mobile});
  });
 }
@@ -57,9 +58,9 @@ function bindWorker(){worker.onmessage=({data:d})=>{if(!pending||d.id!==pending.
  if(d.type==='phase'){checkpoint(d.phase,{device:d.device});$('chatLoadStatus').textContent=d.phase==='checking'?'Testing local inference…':d.phase==='initializing'?'Initializing '+d.device.toUpperCase()+' session…':'Generating locally…';return}
  if(d.type==='notice'){$('loadStatus').textContent=d.notice;$('chatLoadStatus').textContent=d.notice;return}
  if(d.type==='chunk'){pending.onChunk?.(d.text);return}
- const p=pending;pending=null;if(d.type==='error'){checkpoint('failed',{error:d.error});p.reject(Error(d.error))}else{if(active&&modelJob?.phase==='generating')checkpoint('ready');p.resolve(d)}
+ const p=pending;pending=null;clearTimeout(p.timer);if(d.type==='error'){checkpoint('failed',{error:d.error});p.reject(Error(d.error))}else{if(active&&modelJob?.phase==='generating')checkpoint('ready');p.resolve(d)}
 };
-worker.onerror=e=>{e.preventDefault();checkpoint('failed',{error:e.message||'Worker stopped'});active=null;const p=pending;pending=null;worker?.terminate();worker=null;$('active').textContent='Model';p?.reject(Error('Model runtime stopped. Try the 135M recovery model and CPU; your chats and completed downloads are retained.'));notice('Model runtime restarted. Load a cached model to continue.');controls()};}
+worker.onerror=e=>{e.preventDefault();checkpoint('failed',{error:e.message||'Worker stopped'});active=null;const p=pending;pending=null;clearTimeout(p?.timer);worker?.terminate();worker=null;$('active').textContent='Model';p?.reject(Error('Model runtime stopped. Try the 135M recovery model and CPU; your chats and completed downloads are retained.'));notice('Model runtime restarted. Load a cached model to continue.');controls()};}
 function notice(text=''){const n=$('chatNotice');n.textContent=text;n.hidden=!text}
 async function task(fn){if(busy)return;busy=true;notice();controls();try{await fn()}catch(e){$('status').textContent=e.message;$('loadStatus').textContent=e.message;$('chatLoadStatus').textContent=e.message;notice(e.message)}finally{busy=false;controls()}}
 function tab(id){document.body.dataset.screen=id;closeDrawer();showPanel(null);document.querySelectorAll('.screen').forEach(x=>x.hidden=x.id!==id);document.querySelectorAll('[data-tab]').forEach(x=>(x.classList.toggle('selected',x.dataset.tab===id),x.setAttribute('aria-current',x.dataset.tab===id?'page':'false')));if(id==='chat')requestAnimationFrame(()=>scrollChat(true))}
