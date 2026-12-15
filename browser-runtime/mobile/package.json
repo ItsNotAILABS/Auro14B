@@ -6,12 +6,15 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "certify:browser": "node scripts/certify-browser.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "3.8.1"
   },
   "devDependencies": {
-    "vite": "7.3.6"
+    "vite": "7.3.6",
+    "@sparticuz/chromium": "158.0.1",
+    "puppeteer-core": "25.18.1"
   }
 }
