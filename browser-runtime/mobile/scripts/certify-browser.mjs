@@ -12,11 +12,12 @@ let browser,page;
 const receipt={schema:'auro.browser-inference.v1',model:SAFE_MODEL,dtype:'q8',device:'wasm',browser:'Chromium mobile viewport (not iOS WebKit)',trials:[]};
 try{
  for(let i=0;i<60;i++){try{if((await fetch(url)).ok)break}catch{}if(i===59)throw Error('Preview server unavailable');await delay(250)}
- browser=await puppeteer.launch({args:[...chromium.args.filter(a=>a!=='--single-process'),'--disable-dev-shm-usage'],executablePath:await chromium.executablePath(),headless:true});
+ browser=await puppeteer.launch({args:[...chromium.args.filter(a=>a!=='--single-process'),'--disable-dev-shm-usage'],executablePath:process.env.CHROME_BIN||await chromium.executablePath(),headless:true});
  page=await browser.newPage();
  await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:1});
  page.on('pageerror',e=>console.error('PAGE ERROR',e.message));
  page.on('console',m=>{if(m.type()==='error'||m.type()==='warn')console.log('BROWSER',m.text().slice(0,600))});
+ page.on('response',r=>{if(r.status()>=400)console.log('HTTP',r.status(),r.url().split('?')[0])});
  page.on('requestfailed',r=>console.log('REQUEST FAILED',r.url().split('?')[0],r.failure()?.errorText));
  await page.goto(url,{waitUntil:'networkidle2',timeout:60000});
  await page.waitForFunction(()=>document.body.dataset.screen==='chat',{timeout:30000});
