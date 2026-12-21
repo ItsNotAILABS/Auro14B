@@ -1,0 +1,19 @@
+{
+  "tests": 7,
+  "passed": 7,
+  "command": "OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 python -m pytest -q tests/test_auro_pretraining_upgrade.py tests/test_auro_foundry_e2e.py",
+  "torch": "2.5.1+cpu",
+  "coverage": [
+    "tokenizer control and byte invariants",
+    "disjoint document split and corruption detection",
+    "near duplicate and benchmark-span quarantine",
+    "model parameter count and causal masking",
+    "optimizer update count and bit-exact CPU resume",
+    "Adafactor smoke",
+    "checkpoint generation and HTTP smoke"
+  ],
+  "warnings": [
+    "GradScaler deprecated API on torch 2.5.1",
+    "pytest plugin alias warning"
+  ]
+}

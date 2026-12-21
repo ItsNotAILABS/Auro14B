@@ -35,7 +35,7 @@ def run_training_governed(
         ownership_basis="operator-authorized Medina repositories and local roots",
         tokenizer_id=manifest["tokenizer_sha256"],
     )
-    command = [sys.executable, "-m", "auro_foundry.cli", "train", "--config", str(config_path)]
+    command = [sys.executable, "-m", "auro_foundry.app", "train", "--config", str(config_path)]
     job = TrainingJob(
         job_id=str(config.get("run_name", "auro-foundry-run")),
         model_id=str(config["model"]["model_id"]),
@@ -50,3 +50,4 @@ def run_training_governed(
         root,
         timeout_seconds=timeout_seconds,
     )
+

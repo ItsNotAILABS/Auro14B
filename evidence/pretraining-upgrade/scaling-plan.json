@@ -1,0 +1,107 @@
+[
+  {
+    "model_id": "Auro-500M-candidate",
+    "model_parameters": 497095680,
+    "tokens_per_parameter_assumption": 20,
+    "target_tokens": 9941913600,
+    "global_batch_tokens": 16384,
+    "optimizer_updates": 606807,
+    "approximate_training_flops": 33905833422933196800,
+    "approximate_hours": null,
+    "fp32_weights_bytes": 1988382720,
+    "bf16_inference_weights_bytes": 994191360,
+    "fp32_adamw_weights_gradients_moments_bytes": 7953530880,
+    "kv_cache_bf16_bytes_per_sequence": 35651584,
+    "status": "PLAN_ONLY",
+    "limitations": [
+      "excludes activations, allocator overhead, communication and data IO",
+      "tokens-per-parameter is an experiment assumption, not an optimum",
+      "throughput must be measured; DDP replicates weights and state on every device",
+      "no FSDP implementation or certified distributed large-model run"
+    ]
+  },
+  {
+    "model_id": "Auro-2B-candidate",
+    "model_parameters": 2013399040,
+    "tokens_per_parameter_assumption": 20,
+    "target_tokens": 40267980800,
+    "global_batch_tokens": 16384,
+    "optimizer_updates": 2457763,
+    "approximate_training_flops": 518881144677492326400,
+    "approximate_hours": null,
+    "fp32_weights_bytes": 8053596160,
+    "bf16_inference_weights_bytes": 4026798080,
+    "fp32_adamw_weights_gradients_moments_bytes": 32214384640,
+    "kv_cache_bf16_bytes_per_sequence": 67108864,
+    "status": "PLAN_ONLY",
+    "limitations": [
+      "excludes activations, allocator overhead, communication and data IO",
+      "tokens-per-parameter is an experiment assumption, not an optimum",
+      "throughput must be measured; DDP replicates weights and state on every device",
+      "no FSDP implementation or certified distributed large-model run"
+    ]
+  },
+  {
+    "model_id": "Auro-4.5B-candidate",
+    "model_parameters": 4523787264,
+    "tokens_per_parameter_assumption": 20,
+    "target_tokens": 90475745280,
+    "global_batch_tokens": 16384,
+    "optimizer_updates": 5522202,
+    "approximate_training_flops": 2582125911041617428480,
+    "approximate_hours": null,
+    "fp32_weights_bytes": 18095149056,
+    "bf16_inference_weights_bytes": 9047574528,
+    "fp32_adamw_weights_gradients_moments_bytes": 72380596224,
+    "kv_cache_bf16_bytes_per_sequence": 155189248,
+    "status": "PLAN_ONLY",
+    "limitations": [
+      "excludes activations, allocator overhead, communication and data IO",
+      "tokens-per-parameter is an experiment assumption, not an optimum",
+      "throughput must be measured; DDP replicates weights and state on every device",
+      "no FSDP implementation or certified distributed large-model run"
+    ]
+  },
+  {
+    "model_id": "Auro-8B-candidate",
+    "model_parameters": 7971581952,
+    "tokens_per_parameter_assumption": 20,
+    "target_tokens": 159431639040,
+    "global_batch_tokens": 16384,
+    "optimizer_updates": 9730935,
+    "approximate_training_flops": 7922439172134556139520,
+    "approximate_hours": null,
+    "fp32_weights_bytes": 31886327808,
+    "bf16_inference_weights_bytes": 15943163904,
+    "fp32_adamw_weights_gradients_moments_bytes": 127545311232,
+    "kv_cache_bf16_bytes_per_sequence": 155189248,
+    "status": "PLAN_ONLY",
+    "limitations": [
+      "excludes activations, allocator overhead, communication and data IO",
+      "tokens-per-parameter is an experiment assumption, not an optimum",
+      "throughput must be measured; DDP replicates weights and state on every device",
+      "no FSDP implementation or certified distributed large-model run"
+    ]
+  },
+  {
+    "model_id": "Auro-14B",
+    "model_parameters": 13775754240,
+    "tokens_per_parameter_assumption": 20,
+    "target_tokens": 275515084800,
+    "global_batch_tokens": 16384,
+    "optimizer_updates": 16816107,
+    "approximate_training_flops": 23604596281715982336000,
+    "approximate_hours": null,
+    "fp32_weights_bytes": 55103016960,
+    "bf16_inference_weights_bytes": 27551508480,
+    "fp32_adamw_weights_gradients_moments_bytes": 220412067840,
+    "kv_cache_bf16_bytes_per_sequence": 201326592,
+    "status": "PLAN_ONLY",
+    "limitations": [
+      "excludes activations, allocator overhead, communication and data IO",
+      "tokens-per-parameter is an experiment assumption, not an optimum",
+      "throughput must be measured; DDP replicates weights and state on every device",
+      "no FSDP implementation or certified distributed large-model run"
+    ]
+  }
+]
