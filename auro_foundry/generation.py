@@ -8,6 +8,7 @@ import torch
 from .config import ModelConfig, TrainConfig
 from .model import AuroForCausalLM
 from .tokenizer import AuroBPETokenizer
+from .training import _sha256_file
 
 
 def resolve_device(name: str) -> torch.device:
@@ -22,7 +23,10 @@ def resolve_device(name: str) -> torch.device:
 
 def load_model(checkpoint: str | Path, device: str = "auto") -> tuple[AuroForCausalLM, AuroBPETokenizer, dict[str, Any], torch.device]:
     path = Path(checkpoint).expanduser().resolve()
-    payload = torch.load(path, map_location="cpu", weights_only=False)
+    sidecar = path.with_suffix(path.suffix + ".sha256")
+    if sidecar.exists() and sidecar.read_text().strip() != _sha256_file(path):
+        raise ValueError("checkpoint hash mismatch")
+    payload = torch.load(path, map_location="cpu", weights_only=True)
     raw_config = payload.get("config") or payload.get("train_config")
     if raw_config:
         train_config = TrainConfig.from_dict(raw_config)
@@ -31,9 +35,13 @@ def load_model(checkpoint: str | Path, device: str = "auto") -> tuple[AuroForCau
     else:
         model_config = ModelConfig.from_dict(payload["model_config"])
         tokenizer_path = Path(payload.get("tokenizer_path", "tokenizer.json"))
-    if not tokenizer_path.is_absolute():
+    if (path.parent / "tokenizer.json").exists():
+        tokenizer_path = path.parent / "tokenizer.json"
+    elif not tokenizer_path.is_absolute():
         tokenizer_path = (path.parent / tokenizer_path).resolve()
     tokenizer = AuroBPETokenizer.load(tokenizer_path)
+    if payload.get("evidence", {}).get("tokenizer_sha256", tokenizer.digest()) != tokenizer.digest():
+        raise ValueError("checkpoint tokenizer hash mismatch")
     if tokenizer.vocab_size != model_config.vocab_size:
         raise ValueError("checkpoint vocabulary does not match tokenizer")
     model = AuroForCausalLM(model_config)
@@ -72,3 +80,4 @@ class TextGenerator:
         )
         generated = output[0, len(token_ids):].tolist()
         return self.tokenizer.decode(generated).strip()
+

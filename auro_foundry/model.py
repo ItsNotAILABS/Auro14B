@@ -27,7 +27,7 @@ class RMSNorm(nn.Module):
     def forward(self, value: torch.Tensor) -> torch.Tensor:
         dtype = value.dtype
         normalized = value.float() * torch.rsqrt(value.float().pow(2).mean(-1, keepdim=True) + self.eps)
-        return normalized.to(dtype) * self.weight
+        return (normalized * self.weight.float()).to(dtype)
 
 
 class RotaryEmbedding(nn.Module):
@@ -67,7 +67,7 @@ def _repeat_kv(value: torch.Tensor, repeats: int) -> torch.Tensor:
 
 
 class GroupedQueryAttention(nn.Module):
-    def __init__(self, config: ModelConfig) -> None:
+    def __init__(self, config: ModelConfig, rope: RotaryEmbedding | None = None) -> None:
         super().__init__()
         self.num_heads = config.num_heads
         self.num_kv_heads = config.num_kv_heads
@@ -78,7 +78,7 @@ class GroupedQueryAttention(nn.Module):
         self.value = nn.Linear(config.hidden_size, config.num_kv_heads * self.head_dim, bias=config.bias)
         self.output = nn.Linear(config.hidden_size, config.hidden_size, bias=config.bias)
         self.dropout = config.dropout
-        self.rope = RotaryEmbedding(config.head_dim, config.max_seq_len, config.rope_theta)
+        self.rope = rope if rope is not None else RotaryEmbedding(config.head_dim, config.max_seq_len, config.rope_theta)
 
     def forward(self, hidden: torch.Tensor) -> torch.Tensor:
         batch, sequence, _ = hidden.shape
@@ -86,15 +86,15 @@ class GroupedQueryAttention(nn.Module):
         key = self.key(hidden).view(batch, sequence, self.num_kv_heads, self.head_dim).transpose(1, 2)
         value = self.value(hidden).view(batch, sequence, self.num_kv_heads, self.head_dim).transpose(1, 2)
         query, key = self.rope(query, key)
-        key = _repeat_kv(key, self.kv_repeats)
-        value = _repeat_kv(value, self.kv_repeats)
-        attended = F.scaled_dot_product_attention(
-            query,
-            key,
-            value,
-            dropout_p=self.dropout if self.training else 0.0,
-            is_causal=True,
-        )
+        kwargs = {"dropout_p": self.dropout if self.training else 0.0, "is_causal": True}
+        if query.device.type == "cuda" and self.kv_repeats > 1:
+            # PyTorch native GQA is backend/version dependent.
+            try:
+                attended = F.scaled_dot_product_attention(query, key, value, enable_gqa=True, **kwargs)
+            except (TypeError, NotImplementedError):
+                attended = F.scaled_dot_product_attention(query, _repeat_kv(key, self.kv_repeats), _repeat_kv(value, self.kv_repeats), **kwargs)
+        else:
+            attended = F.scaled_dot_product_attention(query, _repeat_kv(key, self.kv_repeats), _repeat_kv(value, self.kv_repeats), **kwargs)
         attended = attended.transpose(1, 2).contiguous().view(batch, sequence, -1)
         return self.output(attended)
 
@@ -111,10 +111,10 @@ class SwiGLU(nn.Module):
 
 
 class TransformerBlock(nn.Module):
-    def __init__(self, config: ModelConfig) -> None:
+    def __init__(self, config: ModelConfig, rope: RotaryEmbedding | None = None) -> None:
         super().__init__()
         self.attention_norm = RMSNorm(config.hidden_size, config.norm_eps)
-        self.attention = GroupedQueryAttention(config)
+        self.attention = GroupedQueryAttention(config, rope)
         self.mlp_norm = RMSNorm(config.hidden_size, config.norm_eps)
         self.mlp = SwiGLU(config)
         self.residual_dropout = nn.Dropout(config.dropout)
@@ -138,7 +138,8 @@ class AuroForCausalLM(nn.Module):
         self.config = config
         self.token_embedding = nn.Embedding(config.vocab_size, config.hidden_size)
         self.dropout = nn.Dropout(config.dropout)
-        self.layers = nn.ModuleList(TransformerBlock(config) for _ in range(config.num_layers))
+        rope = RotaryEmbedding(config.head_dim, config.max_seq_len, config.rope_theta)
+        self.layers = nn.ModuleList(TransformerBlock(config, rope) for _ in range(config.num_layers))
         self.final_norm = RMSNorm(config.hidden_size, config.norm_eps)
         self.lm_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False)
         if config.tie_word_embeddings:
@@ -230,3 +231,4 @@ class AuroForCausalLM(nn.Module):
             "config_estimate": self.config.estimated_parameters(),
             "dtype": str(next(self.parameters()).dtype),
         }
+

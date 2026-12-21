@@ -1,0 +1,21 @@
+{
+  "benchmark_reference_sha256": null,
+  "contamination_ngram_width": 13,
+  "counts": {
+    "retained": 14,
+    "scanned": 14
+  },
+  "domain_bytes": {
+    "pilot_source": 113765
+  },
+  "input_sha256": "87e40efc2fde435bd6ba395ad9e510bd6a3d55064cac8235a9596a68e806589a",
+  "limitations": [
+    "approximate LSH can miss near-duplicates",
+    "secret patterns are not exhaustive",
+    "license and ownership require operator verification"
+  ],
+  "near_duplicate_jaccard_threshold": 0.85,
+  "output_sha256": "874d922a7162ab4780d3b0d9b08beb019b659361fa1ff325ba9b48245dd4c2b8",
+  "quarantine_reasons": {},
+  "schema": "auro.pretraining.curation.v1"
+}

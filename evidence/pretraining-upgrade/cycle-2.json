@@ -1,0 +1,13 @@
+{
+  "hypothesis": "With the same architecture, data, tokenizer, and optimizer, a longer 320-step cosine run may reduce held-out loss versus 80 updates.",
+  "comparison_caveat": "Schedule horizon changes with token budget. Small public corpus re-used; not an official benchmark.",
+  "parameters": 180672,
+  "optimizer": "adamw",
+  "steps": 320,
+  "tokens_seen": 163840,
+  "train_loss": 4.225136756896973,
+  "validation_loss": 3.995929698149363,
+  "checkpoint_sha256": "12809e0087d2020eac8f18d091db5879f3f109c241d5c7bbea3174a5e106eb3f",
+  "sample_ungraded": "= = = = = = = = = = = =",
+  "duration_seconds": 14.018836975097656
+}

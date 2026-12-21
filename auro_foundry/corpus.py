@@ -22,7 +22,7 @@ SUPPORTED_EXTENSIONS = {
 
 EXCLUDED_PARTS = {
     ".git", ".github-cache", ".mypy_cache", ".next", ".nova", ".pytest_cache",
-    ".venv", "build", "coverage", "dist", "htmlcov", "node_modules", "out",
+    ".venv", "tests", "test", "benchmarks", "eval", "evaluation", "checkpoints", "artifacts", "build", "coverage", "dist", "htmlcov", "node_modules", "out",
     "target", "vendor", "venv",
 }
 
@@ -157,7 +157,12 @@ class CorpusBuilder:
 
         with corpus_path.open("w", encoding="utf-8") as output:
             for repository, root, visibility, ownership in roots:
-                stats = {"files": 0, "bytes": 0, "visibility": visibility}
+                revision = None
+                if (root / ".git").exists():
+                    result = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True)
+                    if result.returncode == 0:
+                        revision = result.stdout.strip()
+                stats = {"files": 0, "bytes": 0, "visibility": visibility, "source_revision": revision, "ownership_basis": ownership}
                 for path in self._iter_files(root):
                     try:
                         raw = path.read_bytes()
@@ -167,7 +172,11 @@ class CorpusBuilder:
                     if not raw or len(raw) > self.max_file_bytes or b"\x00" in raw[:4096]:
                         skipped_count += 1
                         continue
-                    text = raw.decode("utf-8", errors="replace")
+                    try:
+                        text = raw.decode("utf-8")
+                    except UnicodeDecodeError:
+                        skipped_count += 1
+                        continue
                     text, redactions = self._redact(text)
                     redaction_count += redactions
                     if len(text.strip()) < self.min_text_chars:
@@ -187,9 +196,9 @@ class CorpusBuilder:
                         bytes=len(normalized.encode("utf-8")),
                         quality_score=self._quality_score(normalized, path.suffix.lower()),
                         spectral_signature=self._spectral_signature(normalized),
-                        text=f"<|repository:{repository}|>\n<|path:{relative}|>\n{normalized}\n",
+                        text=f"<|repository:{repository}|>\n<|path:{relative}|>\n{text}",
                     )
-                    output.write(json.dumps(record.to_dict(), ensure_ascii=False, separators=(",", ":")) + "\n")
+                    output.write(json.dumps(record.to_dict() | {"source_revision": revision, "ownership_basis": ownership, "visibility": visibility}, ensure_ascii=False, separators=(",", ":")) + "\n")
                     file_count += 1
                     byte_count += record.bytes
                     stats["files"] = int(stats["files"]) + 1
@@ -219,15 +228,15 @@ class CorpusBuilder:
         return manifest
 
     def _iter_files(self, root: Path) -> Iterator[Path]:
-        for path in root.rglob("*"):
-            if not path.is_file():
+        for path in sorted(root.rglob("*")):
+            if path.is_symlink() or not path.is_file():
                 continue
             resolved = path.resolve()
-            if resolved.is_relative_to(self.output_dir) or resolved.is_relative_to(self.cache_dir):
+            if not resolved.is_relative_to(root) or (resolved.is_relative_to(self.output_dir) and not root.is_relative_to(self.cache_dir)):
                 continue
             if path.name in EXCLUDED_NAMES or path.suffix.lower() not in SUPPORTED_EXTENSIONS:
                 continue
-            if any(part in EXCLUDED_PARTS for part in path.parts):
+            if any(part in EXCLUDED_PARTS for part in path.relative_to(root).parts):
                 continue
             yield path
 
@@ -277,3 +286,4 @@ class CorpusBuilder:
             for chunk in iter(lambda: handle.read(1024 * 1024), b""):
                 digest.update(chunk)
         return digest.hexdigest()
+
