@@ -1,0 +1,13 @@
+runs/
+.venv/
+__pycache__/
+*.pyc
+*.pt
+*.bin
+*.db
+*.sqlite*
+*.zip*
+.env*
+data/replay/
+evaluation-data/
+external/

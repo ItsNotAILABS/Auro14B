@@ -1,0 +1,3 @@
+# AURO Sovereign 512M
+
+Native CPU research lane, **512,024,064 trainable parameters**. The v6 checkpoint is an actual continuation of the v5 grown weights; not a competitive pretrained model. Check [model card](MODEL_CARD_V6.md), [hosting and training](HOSTING.md), [training receipt](evidence/continual-512m-training-receipt.json), [exact reload evaluation](evidence/v6-exact-reload.json), and [live local HTTP receipt](evidence/v6-live-http.json). Weights and inherited datasets are stored separately; this Git lane is source, tokenizer, original instruction pairs, and verified evidence. No fallback inference provider.

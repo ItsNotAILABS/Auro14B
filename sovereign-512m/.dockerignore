@@ -1,0 +1,10 @@
+runs/
+data/
+evaluation-data/
+external/
+evidence/
+*.pt
+*.bin
+*.zip
+.venv/
+__pycache__/

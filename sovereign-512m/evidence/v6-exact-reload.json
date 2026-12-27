@@ -1,0 +1,127 @@
+{
+  "schema": "auro.v6.exact-reload",
+  "checkpoint_sha256": "61117c286685c87b760e8ea49d1002c91b747ecd5b6baa087f212b65455d27ec",
+  "model_id": "AURO-Sovereign-512M-Continual-v6",
+  "parameters": 512024064,
+  "quality": {
+    "by_language": {
+      "en": {
+        "language_nll": 3.243718147277832,
+        "language_positions": 96,
+        "assistant_nll": 3.744757652282715,
+        "assistant_positions": 59
+      },
+      "es": {
+        "language_nll": 5.362792491912842,
+        "language_positions": 96,
+        "assistant_nll": 2.5377676486968994,
+        "assistant_positions": 65
+      },
+      "fr": {
+        "language_nll": 3.516960859298706,
+        "language_positions": 96,
+        "assistant_nll": 3.445207118988037,
+        "assistant_positions": 72
+      },
+      "de": {
+        "language_nll": 3.429672956466675,
+        "language_positions": 96,
+        "assistant_nll": 4.18521785736084,
+        "assistant_positions": 74
+      },
+      "it": {
+        "language_nll": 3.9277143478393555,
+        "language_positions": 96,
+        "assistant_nll": 3.1865437030792236,
+        "assistant_positions": 71
+      },
+      "pt": {
+        "language_nll": 3.8712997436523438,
+        "language_positions": 96,
+        "assistant_nll": 3.3880603313446045,
+        "assistant_positions": 72
+      }
+    },
+    "language_nll": 3.892026424407959,
+    "assistant_nll": 3.4233452286616366,
+    "positions": {
+      "language": 576,
+      "assistant": 413
+    },
+    "limits": "Six held-out language streams, two 48-token windows each; six held-out authored assistant targets, not an intelligence benchmark."
+  },
+  "raw_samples": [
+    {
+      "language": "en",
+      "prompt": "How can I check a financial report?",
+      "raw_answer": "Start by relevant de cost and explain and ",
+      "tokens": 24
+    },
+    {
+      "language": "es",
+      "prompt": "¿Qué es una auditoría?",
+      "raw_answer": "No es una premia y data el costo en la",
+      "tokens": 24
+    },
+    {
+      "language": "fr",
+      "prompt": "Comment vérifier un résultat?",
+      "raw_answer": "Primero a non s'était par le par de ",
+      "tokens": 24
+    },
+    {
+      "language": "de",
+      "prompt": "Was ist eine Sicherung?",
+      "raw_answer": "Profit is the difference of best price and sour",
+      "tokens": 24
+    },
+    {
+      "language": "it",
+      "prompt": "Come verifico un pagamento?",
+      "raw_answer": "Primero a su diferencia consulto y su difer",
+      "tokens": 24
+    },
+    {
+      "language": "pt",
+      "prompt": "Como verificar uma fonte?",
+      "raw_answer": "Market et s'était par le part de l'",
+      "tokens": 24
+    }
+  ],
+  "kernel_results": [
+    {
+      "mode": "reference",
+      "nll": 3.241469621658325,
+      "max_logit_delta": 0.0,
+      "top1_agreement": 1.0,
+      "cache_delta": 0.0,
+      "tokens_per_second": 4.838798707413145,
+      "weight_bytes": 2048096256,
+      "speed_ratio": 1.0,
+      "gate_pass": false
+    },
+    {
+      "mode": "fused-fp32",
+      "nll": 3.241469621658325,
+      "max_logit_delta": 0.0,
+      "top1_agreement": 1.0,
+      "cache_delta": 0.0,
+      "tokens_per_second": 3.712607755156904,
+      "weight_bytes": 2048096256,
+      "speed_ratio": 0.7672581522081314,
+      "gate_pass": false
+    },
+    {
+      "mode": "fused-bf16",
+      "nll": 3.2418763637542725,
+      "max_logit_delta": 0.3084239959716797,
+      "top1_agreement": 0.9895833134651184,
+      "cache_delta": 0.0,
+      "tokens_per_second": 14.161448485632443,
+      "weight_bytes": 1024048128,
+      "speed_ratio": 2.9266455047896076,
+      "gate_pass": false
+    }
+  ],
+  "limits": "Small fixed held-out evaluation and 192 positions for kernel parity; not official benchmark or general quality proof. CPU-only same host."
+}

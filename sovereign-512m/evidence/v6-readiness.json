@@ -1,0 +1,132 @@
+{
+  "claim_boundary": {
+    "readiness_is_benchmark_accuracy": false,
+    "readiness_is_intelligence_percentage": false,
+    "ready_requires_no_unresolved_blockers": true
+  },
+  "critical_gates": [
+    "api_chat_smoke",
+    "checkpoint_integrity",
+    "clean_install",
+    "corpus_provenance",
+    "governed_execution",
+    "official_benchmarks",
+    "tokenizer_integrity",
+    "training_provenance"
+  ],
+  "failed_critical_gates": [
+    "clean_install",
+    "corpus_provenance",
+    "governed_execution",
+    "official_benchmarks"
+  ],
+  "gates": {
+    "api_chat_smoke": {
+      "critical": true,
+      "evidence": "evidence/v6-live-http.json",
+      "note": "Actual native model through authenticated local HTTP",
+      "passes_threshold": true,
+      "score": 1.0,
+      "weight": 0.07
+    },
+    "browser_chat_smoke": {
+      "critical": false,
+      "evidence": "hosted/",
+      "note": "Not browser-certified",
+      "passes_threshold": false,
+      "score": 0.0,
+      "weight": 0.05
+    },
+    "checkpoint_integrity": {
+      "critical": true,
+      "evidence": "evidence/continual-512m-training-receipt.json",
+      "note": "SHA256 and exact saved reload",
+      "passes_threshold": true,
+      "score": 1.0,
+      "weight": 0.14
+    },
+    "clean_install": {
+      "critical": true,
+      "evidence": "HOSTING.md",
+      "note": "Torch installed and loaded on this host; no Docker image build",
+      "passes_threshold": false,
+      "score": 0.5,
+      "weight": 0.06
+    },
+    "coding_execution": {
+      "critical": false,
+      "evidence": "evidence/v6-exact-reload.json",
+      "note": "No independent generated code proof",
+      "passes_threshold": false,
+      "score": 0.0,
+      "weight": 0.08
+    },
+    "corpus_provenance": {
+      "critical": true,
+      "evidence": "evidence/v6-corpus-audit.json",
+      "note": "Inherited source audit; tiny original data, no comprehensive semantic contamination",
+      "passes_threshold": false,
+      "score": 0.55,
+      "weight": 0.08
+    },
+    "governed_execution": {
+      "critical": true,
+      "evidence": "test_hosted_chat.py",
+      "note": "HTTP denial tests; hosted tool execution absent, no independent security audit",
+      "passes_threshold": false,
+      "score": 0.7,
+      "weight": 0.1
+    },
+    "model_card_claims": {
+      "critical": false,
+      "evidence": "MODEL_CARD_V6.md",
+      "note": "Metrics and limitations disclosed",
+      "passes_threshold": true,
+      "score": 1.0,
+      "weight": 0.03
+    },
+    "official_benchmarks": {
+      "critical": true,
+      "evidence": "evidence/v6-exact-reload.json",
+      "note": "Only limited held-out diagnostics; no official evaluation this cycle",
+      "passes_threshold": false,
+      "score": 0.0,
+      "weight": 0.13
+    },
+    "portability": {
+      "critical": false,
+      "evidence": "HOSTING.md",
+      "note": "Linux CPU; no other OS or phone certification",
+      "passes_threshold": false,
+      "score": 0.4,
+      "weight": 0.06
+    },
+    "tokenizer_integrity": {
+      "critical": true,
+      "evidence": "evidence/v6-corpus-audit.json",
+      "note": "Immutable byte fallback, 27 exact roundtrips",
+      "passes_threshold": true,
+      "score": 1.0,
+      "weight": 0.1
+    },
+    "training_provenance": {
+      "critical": true,
+      "evidence": "evidence/continual-512m-training-receipt.json",
+      "note": "Real updates, source hashes, optimizer/RNG included; longer resume still unverified",
+      "passes_threshold": true,
+      "score": 0.9,
+      "weight": 0.1
+    }
+  },
+  "ready": false,
+  "receipt_sha256": "be5ed3d60bd0cef37b3bbc8c00f55744ef7bcd4809f57d54aec1b3aebb72ebf0",
+  "schema": "auro.release-readiness.v1",
+  "threshold": 0.85,
+  "unresolved_blockers": [
+    "Raw chat remains incoherent; Spanish held-out language regression.",
+    "No official benchmarks or autonomous coding proof.",
+    "No multi-platform deployment or security certification.",
+    "No fused mode passed all performance and parity thresholds."
+  ],
+  "weighted_human_deliverable_readiness": 0.598
+}

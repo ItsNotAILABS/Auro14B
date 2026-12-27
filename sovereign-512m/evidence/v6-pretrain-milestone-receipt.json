@@ -1,0 +1,95 @@
+{
+  "schema": "auro.continual.receipt.v6",
+  "parameters": 512024064,
+  "checkpoint_sha256": "cbbbe3d1f8213c4dffd8ac94e786a069c9a0204af91dee9982544cd529b70a78",
+  "parent_checkpoint_sha256": "eaf9629edc2cde64faa71649940dcb6e8fcc4ce0dafca8ea8af7e94690292e2d",
+  "tokenizer_sha256": "ec0011c52b64cd90153afea9c278a5a9903c3f7a8babc8ad6533efceb750593b",
+  "sources": {
+    "data/replay/dataset/train.bin": "a92c84b6bc03e52ca2348511f487d1dc1388daa4172c5c74e6c6a3cd0bf943ca",
+    "data/continual-dialogues.jsonl": "d180f1ec48de54f045f8c67a19fa36d92a87b3218ee4d64f6248324b3a2ee982",
+    "evaluation-data/dataset/eval-language-en.bin": "9dd135dc70b7a564e55a52f2814424e664cf762c32148818fe1c526cc05c1842",
+    "evaluation-data/dataset/eval-language-es.bin": "07da67cffa69a6e86c4fa8974a1d7286fe76a41d85505ec9f513876e3d39d002",
+    "evaluation-data/dataset/eval-language-fr.bin": "b82f9d7cc864d93703c1195ee92ec87075b6a30eab615759bded16adaa3a866b",
+    "evaluation-data/dataset/eval-language-de.bin": "eb9f86eac8fcb879420fe6ae2306987901b1ffd648bd7ca41f0e7ab3ecc8d729",
+    "evaluation-data/dataset/eval-language-it.bin": "fa4b7ef2453d7b9662cdb9e7fb8487817eea39a0ff604526e7fd459a3521dce1",
+    "evaluation-data/dataset/eval-language-pt.bin": "069eb121fd3a850bff3bef8c532101652ad7761acbccfaa34a6c7497495abc6a"
+  },
+  "optimizer": "Adafactor full-parameter FP32 master/BF16 compute",
+  "updates": 6,
+  "target_positions": 288,
+  "history": [
+    {
+      "step": 1,
+      "stage": "language",
+      "learning_rate": 0.002,
+      "loss": 3.43192195892334,
+      "grad_norm": 8.99509334564209,
+      "target_positions": 48,
+      "sample": [
+        671400
+      ],
+      "seconds": 4.266295957000011
+    },
+    {
+      "step": 2,
+      "stage": "language",
+      "learning_rate": 0.002,
+      "loss": 3.4479849338531494,
+      "grad_norm": 18.587730407714844,
+      "target_positions": 48,
+      "sample": [
+        460461
+      ],
+      "seconds": 2.7069250749998446
+    },
+    {
+      "step": 3,
+      "stage": "language",
+      "learning_rate": 0.002,
+      "loss": 3.2514808177948,
+      "grad_norm": 10.092084884643555,
+      "target_positions": 48,
+      "sample": [
+        1805038
+      ],
+      "seconds": 2.791022883999858
+    },
+    {
+      "step": 4,
+      "stage": "language",
+      "learning_rate": 0.002,
+      "loss": 3.0729684829711914,
+      "grad_norm": 9.140986442565918,
+      "target_positions": 48,
+      "sample": [
+        1256888
+      ],
+      "seconds": 3.2659342800000104
+    },
+    {
+      "step": 5,
+      "stage": "language",
+      "learning_rate": 0.002,
+      "loss": 2.935537576675415,
+      "grad_norm": 8.091560363769531,
+      "target_positions": 48,
+      "sample": [
+        2184498
+      ],
+      "seconds": 3.899170855000193
+    },
+    {
+      "step": 6,
+      "stage": "language",
+      "learning_rate": 0.002,
+      "loss": 3.744025945663452,
+      "grad_norm": 11.815119743347168,
+      "target_positions": 48,
+      "sample": [
+        1701769
+      ],
+      "seconds": 3.3729931819998455
+    }
+  ],
+  "checkpoint_rounding": "FP16 weights, optimizer/RNG preserved; resume not bit-exact."
+}
