@@ -1,0 +1,127 @@
+{
+  "schema": "auro.novamini.recovery.exact-reload.v1",
+  "checkpoint_sha256": "c6a003a88605693868fd66bd757ee29970961c18d1aba1d296da22088ee1699a",
+  "model_id": "NOVA-MINI-25M-Recovery-v1",
+  "parameters": 25960960,
+  "quality": {
+    "by_language": {
+      "en": {
+        "language_nll": 3.17073130607605,
+        "language_positions": 96,
+        "assistant_nll": 3.7402851581573486,
+        "assistant_positions": 59
+      },
+      "es": {
+        "language_nll": 5.326630115509033,
+        "language_positions": 96,
+        "assistant_nll": 2.585012197494507,
+        "assistant_positions": 65
+      },
+      "fr": {
+        "language_nll": 3.4612791538238525,
+        "language_positions": 96,
+        "assistant_nll": 3.4451513290405273,
+        "assistant_positions": 72
+      },
+      "de": {
+        "language_nll": 3.285099983215332,
+        "language_positions": 96,
+        "assistant_nll": 4.087638854980469,
+        "assistant_positions": 74
+      },
+      "it": {
+        "language_nll": 3.8608572483062744,
+        "language_positions": 96,
+        "assistant_nll": 3.2703943252563477,
+        "assistant_positions": 71
+      },
+      "pt": {
+        "language_nll": 3.8115272521972656,
+        "language_positions": 96,
+        "assistant_nll": 3.4815311431884766,
+        "assistant_positions": 72
+      }
+    },
+    "language_nll": 3.8193541765213013,
+    "assistant_nll": 3.4433584201711143,
+    "positions": {
+      "language": 576,
+      "assistant": 413
+    },
+    "limits": "Six held-out language streams, two 48-token windows each; six held-out authored assistant targets, not an intelligence benchmark."
+  },
+  "raw_samples": [
+    {
+      "language": "en",
+      "prompt": "How can I check a financial report?",
+      "raw_answer": "Start by reproducing the error. Read the error",
+      "tokens": 24
+    },
+    {
+      "language": "es",
+      "prompt": "¿Qué es una auditoría?",
+      "raw_answer": "No. La ganancia es la diferencia entre los ingresos",
+      "tokens": 24
+    },
+    {
+      "language": "fr",
+      "prompt": "Comment vérifier un résultat?",
+      "raw_answer": "Liquify les plus et le fait et le fait",
+      "tokens": 24
+    },
+    {
+      "language": "de",
+      "prompt": "Was ist eine Sicherung?",
+      "raw_answer": "Start by report in the relevants of the ",
+      "tokens": 24
+    },
+    {
+      "language": "it",
+      "prompt": "Come verifico un pagamento?",
+      "raw_answer": "Liquify = 18 estimatrie and exposure acros",
+      "tokens": 24
+    },
+    {
+      "language": "pt",
+      "prompt": "Como verificar uma fonte?",
+      "raw_answer": "Revenue is income from the purchase cost. Perc",
+      "tokens": 24
+    }
+  ],
+  "kernel_results": [
+    {
+      "mode": "reference",
+      "nll": 3.206665277481079,
+      "max_logit_delta": 0.0,
+      "top1_agreement": 1.0,
+      "cache_delta": 0.0,
+      "tokens_per_second": 60.40309765613939,
+      "weight_bytes": 103843840,
+      "speed_ratio": 1.0,
+      "gate_pass": false
+    },
+    {
+      "mode": "fused-fp32",
+      "nll": 3.206665277481079,
+      "max_logit_delta": 0.0,
+      "top1_agreement": 1.0,
+      "cache_delta": 0.0,
+      "tokens_per_second": 62.63702468999613,
+      "weight_bytes": 103843840,
+      "speed_ratio": 1.0369836501858558,
+      "gate_pass": false
+    },
+    {
+      "mode": "fused-bf16",
+      "nll": 3.2079050540924072,
+      "max_logit_delta": 0.15190505981445312,
+      "top1_agreement": 0.984375,
+      "cache_delta": 0.0,
+      "tokens_per_second": 120.18685811423818,
+      "weight_bytes": 51921920,
+      "speed_ratio": 1.9897465987329601,
+      "gate_pass": false
+    }
+  ],
+  "limits": "Small fixed held-out evaluation and 192 positions for kernel parity; not official benchmark or general quality proof. CPU-only same host."
+}

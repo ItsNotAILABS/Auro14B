@@ -2,6 +2,7 @@
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 CATALOG={
+ 'novamini-recovery-v1':('NOVA MINI 25.96M · recovery candidate','runs/novamini-recovery-v1/final.pt',25960960,'AURO-derived research alpha; not original JULY weights'),
  'continual-512m-v6':('AURO Sovereign 512M · v6 continual','runs/continual-512m-v6/final.pt',512024064,'CPU continual-training candidate; high RAM'),
  'finance-6m':('AURO Finance 6.7M · original','runs/finance-production-native/final.pt',6689024,'research baseline'),
  'finance-int8':('AURO Finance 6.7M · INT8','runs/quantized-v4/weights-8.pt',6689024,'storage gate passed'),
