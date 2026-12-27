@@ -40,3 +40,13 @@ Hosting choices: existing machine/private server for zero *new* hosting spend; C
 ```
 
 The targets are cumulative. This begins additional pretraining before a final assistant-tuning phase. Use `--checkpoint-every` and `--max-seconds` to bound interruption risk. FP16 stored weights are rounded on resume; optimizer and RNG are saved. Copy the checkpoint directory to a separate version before continuing. The pretraining corpus has 2,713,210 tokens; a short training run samples only a tiny subset. Six authored assistant examples are not a real conversational curriculum; scale licensed/deduplicated human language and instruction data, then independent tests. Use `verify_512.py` against a saved checkpoint. Do not promote on loss alone. Fused projection modes are opt-in (`AURO_CPU_KERNEL_MODE=fused-fp32` or `fused-bf16`); measure on your CPU; reference remains default.
+
+## Verify and restore split checkpoint archives
+
+Download all parts and the manifest to the same directory, then run:
+
+```sh
+python restore_checkpoint.py --manifest /path/to/AURO-512M-Continual-v6-FP16-manifest.json --root /path/to/auro-studio
+```
+
+The helper verifies every part, joined archive, checkpoint SHA256 and safe ZIP entry names; refuses to overwrite an existing model. Add `--verify-only` for verification without extraction. A separate resume proof completes one real additional optimizer step from the stored state, without changing the v6 release. See `evidence/v6-resume-proof.json`.

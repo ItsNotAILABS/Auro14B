@@ -6,9 +6,9 @@
       "note": "SHA256 and exact saved reload"
     },
     "training_provenance": {
-      "score": 0.9,
-      "evidence": "evidence/continual-512m-training-receipt.json",
-      "note": "Real updates, source hashes, optimizer/RNG included; longer resume still unverified"
+      "score": 1,
+      "evidence": "evidence/v6-resume-proof.json; evidence/continual-512m-training-receipt.json",
+      "note": "Actual full-parameter updates, source hashes, optimizer/RNG and successful one-step resume"
     },
     "tokenizer_integrity": {
       "score": 1,

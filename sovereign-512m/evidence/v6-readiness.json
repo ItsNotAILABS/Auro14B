@@ -111,15 +111,15 @@
     },
     "training_provenance": {
       "critical": true,
-      "evidence": "evidence/continual-512m-training-receipt.json",
-      "note": "Real updates, source hashes, optimizer/RNG included; longer resume still unverified",
+      "evidence": "evidence/v6-resume-proof.json; evidence/continual-512m-training-receipt.json",
+      "note": "Actual full-parameter updates, source hashes, optimizer/RNG and successful one-step resume",
       "passes_threshold": true,
-      "score": 0.9,
+      "score": 1.0,
       "weight": 0.1
     }
   },
   "ready": false,
-  "receipt_sha256": "be5ed3d60bd0cef37b3bbc8c00f55744ef7bcd4809f57d54aec1b3aebb72ebf0",
+  "receipt_sha256": "977eaeb502259e7fa86fdc07b16d5f0ab48077e33ba7ed0390a9626b41c6e7c0",
   "schema": "auro.release-readiness.v1",
   "threshold": 0.85,
   "unresolved_blockers": [
@@ -128,5 +128,5 @@
     "No multi-platform deployment or security certification.",
     "No fused mode passed all performance and parity thresholds."
   ],
-  "weighted_human_deliverable_readiness": 0.598
+  "weighted_human_deliverable_readiness": 0.608
 }
