@@ -1,0 +1,9 @@
+{
+  "chromium": "133.0.6943.0",
+  "source": "loopback with deployment CSP",
+  "examples_passed": 7,
+  "zero_division_blocked": true,
+  "results": "Calculator \u00b7 gross_margin\n36%\n\n(revenue \u2212 cost) / revenue\nrevenue = 125 \u00b7 cost = 80\n\nNOVAMINI \u00b7 unverified draft\nPercentage repressed re expresses and expresses\n\n24 tokens \u00b7 first token 2237 ms \u00b7 c6a003a886056938\u2026\n\nAURO \u00b7 unverified draft\nPercentage repressed re explain it assets ex\n\n24 tokens \u00b7 first token 30837 ms \u00b7 61117c286685c87b\u2026",
+  "external_requests": [],
+  "rejected_and_unloaded": true
+}

@@ -1,0 +1,61 @@
+{
+  "task": "Sales are 125 and cost of goods sold is 80. What is gross margin as a percentage?",
+  "result": {
+    "id": "abd25ba19e6f4d39818794d3a6cc45a8",
+    "status": "needs_human_review",
+    "drafts": {
+      "mini": {
+        "answer": "Of course. Tell me which part ",
+        "generated_tokens": 16,
+        "seconds": 0.4381307100002232,
+        "history_tokens": 0,
+        "model": {
+          "kernel_mode": "reference",
+          "model_id": "NOVA-MINI-25M-Recovery-v1",
+          "parameters": 25960960,
+          "checkpoint_sha256": "c6a003a88605693868fd66bd757ee29970961c18d1aba1d296da22088ee1699a",
+          "context": 512,
+          "weight_format": "float16",
+          "device": "cpu",
+          "research_alpha": true
+        },
+        "speculation": null,
+        "verified": false,
+        "warning": "Experimental native output; verify claims independently."
+      },
+      "auro": {
+        "answer": "Profit is the difference between los",
+        "generated_tokens": 16,
+        "seconds": 3.926002606000111,
+        "history_tokens": 0,
+        "model": {
+          "kernel_mode": "reference",
+          "model_id": "AURO-Sovereign-512M-Continual-v6",
+          "parameters": 512024064,
+          "checkpoint_sha256": "61117c286685c87b760e8ea49d1002c91b747ecd5b6baa087f212b65455d27ec",
+          "context": 512,
+          "weight_format": "float16",
+          "device": "cpu",
+          "research_alpha": true
+        },
+        "speculation": null,
+        "verified": false,
+        "warning": "Experimental native output; verify claims independently."
+      }
+    },
+    "actions_taken": []
+  },
+  "calculator": {
+    "operation": "gross_margin",
+    "value": "0.36",
+    "formula": "(revenue-cost)/revenue",
+    "input_convention": "rates are decimal fractions; inputs hypothetical unless user supplies verified numbers",
+    "external_mutation": false,
+    "live_quote": false
+  },
+  "rejected_invalid_calls": 3,
+  "tools": [
+    "delegate",
+    "finance_check"
+  ]
+}

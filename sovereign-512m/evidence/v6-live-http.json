@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "checkpoint_sha256": "61117c286685c87b760e8ea49d1002c91b747ecd5b6baa087f212b65455d27ec",
+  "model": {
+    "kernel_mode": "reference",
+    "model_id": "AURO-Sovereign-512M-Continual-v6",
+    "parameters": 512024064,
+    "checkpoint_sha256": "61117c286685c87b760e8ea49d1002c91b747ecd5b6baa087f212b65455d27ec",
+    "context": 512,
+    "weight_format": "float16",
+    "device": "cpu",
+    "research_alpha": true
+  },
+  "root_http": 200,
+  "unauthenticated_model_http": 401,
+  "native_chat_http": 200,
+  "raw_output": {
+    "answer": "No. I do not need ",
+    "generated_tokens": 12,
+    "seconds": 2.5395708829998966,
+    "history_tokens": 0,
+    "model": {
+      "kernel_mode": "reference",
+      "model_id": "AURO-Sovereign-512M-Continual-v6",
+      "parameters": 512024064,
+      "checkpoint_sha256": "61117c286685c87b760e8ea49d1002c91b747ecd5b6baa087f212b65455d27ec",
+      "context": 512,
+      "weight_format": "float16",
+      "device": "cpu",
+      "research_alpha": true
+    },
+    "verified": false,
+    "warning": "Experimental native output; verify claims independently."
+  },
+  "limits": "Local HTTP smoke, not actual cloud deployment or quality certification."
+}

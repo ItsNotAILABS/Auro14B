@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "source_checkpoint_sha256": "61117c286685c87b760e8ea49d1002c91b747ecd5b6baa087f212b65455d27ec",
+  "resumed_checkpoint_sha256": "7fcba04eb7722024a30dd27ac4e83add70d9a906c85354a5386c909cfbac33bc",
+  "source_checkpoint_unchanged": true,
+  "new_optimizer_updates": 1,
+  "total_continual_updates": 13,
+  "last_step": {
+    "step": 13,
+    "stage": "instruction",
+    "learning_rate": 0.002,
+    "loss": 2.7207839488983154,
+    "grad_norm": 5.413488388061523,
+    "target_positions": 116,
+    "sample": [
+      "pt"
+    ],
+    "seconds": 5.495129463000012
+  },
+  "archive_restore_verify": true,
+  "limits": "Resume probe only; not separately evaluated or released. Source v6 and pretraining milestone durably retained."
+}

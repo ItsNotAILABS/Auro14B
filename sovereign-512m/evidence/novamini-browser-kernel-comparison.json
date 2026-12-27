@@ -1,0 +1,109 @@
+{
+  "schema": "auro.browser-kernel-comparison.v1",
+  "checkpoint_sha256": "c6a003a88605693868fd66bd757ee29970961c18d1aba1d296da22088ee1699a",
+  "artifact_sha256": "6f597b7dd9643cbced6cf8ee7096c05478853d31feb4f7397afcd167f70c8802",
+  "records": [
+    {
+      "question": "What is profit?",
+      "kernel": "fp16-storage/fp32-js-cpu",
+      "token_ids": [
+        96,
+        130,
+        311,
+        312,
+        48,
+        292,
+        48,
+        295
+      ],
+      "ttft_ms": 3553.111978000001,
+      "decode_tps": 19.502160872856958
+    },
+    {
+      "question": "¿Qué es una auditoría?",
+      "kernel": "fp16-storage/fp32-js-cpu",
+      "token_ids": [
+        563,
+        62,
+        48,
+        911,
+        48,
+        1206,
+        278,
+        613
+      ],
+      "ttft_ms": 3644.1649020000004,
+      "decode_tps": 30.38149307356431
+    },
+    {
+      "question": "Comment vérifier une source?",
+      "kernel": "fp16-storage/fp32-js-cpu",
+      "token_ids": [
+        99,
+        682,
+        132,
+        48,
+        486,
+        48,
+        291,
+        350
+      ],
+      "ttft_ms": 3349.5385619999997,
+      "decode_tps": 21.885878238991936
+    },
+    {
+      "question": "What is profit?",
+      "kernel": "fp16-storage/fp32-wasm-simd",
+      "token_ids": [
+        96,
+        130,
+        311,
+        312,
+        48,
+        292,
+        48,
+        295
+      ],
+      "ttft_ms": 677.7054970000027,
+      "decode_tps": 121.99493365496912
+    },
+    {
+      "question": "¿Qué es una auditoría?",
+      "kernel": "fp16-storage/fp32-wasm-simd",
+      "token_ids": [
+        563,
+        62,
+        48,
+        911,
+        48,
+        1206,
+        278,
+        613
+      ],
+      "ttft_ms": 653.8165369999988,
+      "decode_tps": 120.64728509396826
+    },
+    {
+      "question": "Comment vérifier une source?",
+      "kernel": "fp16-storage/fp32-wasm-simd",
+      "token_ids": [
+        99,
+        682,
+        132,
+        48,
+        486,
+        48,
+        291,
+        350
+      ],
+      "ttft_ms": 908.1385399999999,
+      "decode_tps": 90.23066063370777
+    }
+  ],
+  "reference_tps": 23.92317739513773,
+  "simd_tps": 110.95762646088171,
+  "decode_speed_ratio": 4.638080662455536,
+  "prefill_speed_ratio": 4.709113320311542,
+  "all_greedy_sequences_exact": true,
+  "limits": "Same Node host; sequential warm runs, three prompts; no browser device performance promise."
+}

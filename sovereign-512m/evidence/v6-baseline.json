@@ -1,0 +1,47 @@
+{
+  "by_language": {
+    "en": {
+      "language_nll": 3.2404680252075195,
+      "language_positions": 96,
+      "assistant_nll": 4.124109745025635,
+      "assistant_positions": 59
+    },
+    "es": {
+      "language_nll": 5.194858074188232,
+      "language_positions": 96,
+      "assistant_nll": 2.681079387664795,
+      "assistant_positions": 65
+    },
+    "fr": {
+      "language_nll": 3.618391990661621,
+      "language_positions": 96,
+      "assistant_nll": 3.675602436065674,
+      "assistant_positions": 72
+    },
+    "de": {
+      "language_nll": 3.760920524597168,
+      "language_positions": 96,
+      "assistant_nll": 4.82199239730835,
+      "assistant_positions": 74
+    },
+    "it": {
+      "language_nll": 4.072230339050293,
+      "language_positions": 96,
+      "assistant_nll": 3.479897975921631,
+      "assistant_positions": 71
+    },
+    "pt": {
+      "language_nll": 3.9532887935638428,
+      "language_positions": 96,
+      "assistant_nll": 4.01109504699707,
+      "assistant_positions": 72
+    }
+  },
+  "language_nll": 3.9733596245447793,
+  "assistant_nll": 3.8134020523643954,
+  "positions": {
+    "language": 576,
+    "assistant": 413
+  },
+  "limits": "Six held-out language streams, two 48-token windows each; six held-out authored assistant targets, not an intelligence benchmark."
+}

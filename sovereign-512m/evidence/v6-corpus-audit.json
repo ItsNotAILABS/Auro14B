@@ -1,0 +1,11 @@
+{
+  "tokenizer_sha256": "ec0011c52b64cd90153afea9c278a5a9903c3f7a8babc8ad6533efceb750593b",
+  "vocabulary": 1536,
+  "exact_roundtrips": 27,
+  "train_examples": 6,
+  "validation_examples": 6,
+  "prompt_exact_duplicates": 0,
+  "secret_pattern_matches": 0,
+  "inherited_corpus_tokens": 2713210,
+  "limits": "New original authored samples only; inherited source audit previously supplied; not a broad privacy or semantic contamination audit."
+}

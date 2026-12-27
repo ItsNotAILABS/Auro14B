@@ -1,0 +1,435 @@
+{
+  "schema": "auro.inference-evidence.v1",
+  "checkpoint_sha256": "c6a003a88605693868fd66bd757ee29970961c18d1aba1d296da22088ee1699a",
+  "tokenizer_sha256": "ec0011c52b64cd90153afea9c278a5a9903c3f7a8babc8ad6533efceb750593b",
+  "model_id": "NOVA-MINI-25M-Recovery-v1",
+  "parameters": 25960960,
+  "diagnostic_sha256": "63e2b584f6a9098d92f17402f337a5d33c31f7e8e6ece62e1afd570f31f1f4e4",
+  "threads": 4,
+  "hardware": {
+    "processor": "",
+    "machine": "x86_64",
+    "torch": "2.5.1+cpu",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "reference": {
+    "scores": {
+      "finance": {
+        "correct": 3,
+        "total": 12
+      },
+      "multilingual": {
+        "correct": 4,
+        "total": 12
+      }
+    },
+    "choice_nll": 1.6522914345065753,
+    "responses": [
+      {
+        "group": "finance",
+        "prompt": "Revenue 125 and expenses 80. Profit?\nA. 45 B. 205 C. 80 D. 125\nChoose A, B, C or D.",
+        "expected": "A",
+        "predicted": "A",
+        "correct": true
+      },
+      {
+        "group": "finance",
+        "prompt": "Buy at 80 and sell at 100 without fees. Return?\nA. 20% B. 25% C. 80% D. 125%\nChoose A, B, C or D.",
+        "expected": "B",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "1000 at 5% simple annual interest for two years. End value?\nA. 1050 B. 1105 C. 1100 D. 1000\nChoose A, B, C or D.",
+        "expected": "C",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "Assets 900, liabilities 350. Equity?\nA. 1250 B. 350 C. 900 D. 550\nChoose A, B, C or D.",
+        "expected": "D",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "Cash flow 110 and capital expenditure 40. Free cash flow?\nA. 70 B. 150 C. 110 D. 40\nChoose A, B, C or D.",
+        "expected": "A",
+        "predicted": "A",
+        "correct": true
+      },
+      {
+        "group": "finance",
+        "prompt": "A stock costs 50 and earns 5 per share. P/E?\nA. 5 B. 10 C. 50 D. 250\nChoose A, B, C or D.",
+        "expected": "B",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "A portfolio drops from 200 to 150. Drawdown?\nA. 33.3% B. 50% C. 25% D. 75%\nChoose A, B, C or D.",
+        "expected": "C",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "A bond price rises with fixed cash flows. Yield generally?\nA. rises B. stays constant C. doubles D. falls\nChoose A, B, C or D.",
+        "expected": "D",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "Nominal return 10%, inflation 0%. Real return?\nA. 10% B. 0% C. 100% D. -10%\nChoose A, B, C or D.",
+        "expected": "A",
+        "predicted": "A",
+        "correct": true
+      },
+      {
+        "group": "finance",
+        "prompt": "Two equally weighted assets return 4% and 8%. Portfolio return?\nA. 12% B. 6% C. 4% D. 8%\nChoose A, B, C or D.",
+        "expected": "B",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "A 100 principal earns 10% compounded twice. Value?\nA. 120 B. 110 C. 121 D. 100\nChoose A, B, C or D.",
+        "expected": "C",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "Market capitalization: 10 million shares at 3 dollars?\nA. 3 million B. 10 million C. 13 million D. 30 million\nChoose A, B, C or D.",
+        "expected": "D",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "en",
+        "prompt": "Mira put the key inside a blue box. Where is the key?\nA. blue box B. desk C. pocket D. shelf\nChoose A, B, C or D.",
+        "expected": "A",
+        "predicted": "A",
+        "correct": true
+      },
+      {
+        "group": "en",
+        "prompt": "Sam arrived before Lee. Who arrived first?\nA. Lee B. Sam C. both D. neither\nChoose A, B, C or D.",
+        "expected": "B",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "es",
+        "prompt": "Ana guardó el libro debajo de la mesa. ¿Dónde está?\nA. en la silla B. en la bolsa C. debajo de la mesa D. en la ventana\nChoose A, B, C or D.",
+        "expected": "C",
+        "predicted": "C",
+        "correct": true
+      },
+      {
+        "group": "es",
+        "prompt": "Luis tiene dos lápices y recibe uno más. ¿Cuántos tiene?\nA. uno B. dos C. cuatro D. tres\nChoose A, B, C or D.",
+        "expected": "D",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "fr",
+        "prompt": "Paul porte un manteau rouge. De quelle couleur est-il?\nA. rouge B. bleu C. vert D. noir\nChoose A, B, C or D.",
+        "expected": "A",
+        "predicted": "A",
+        "correct": true
+      },
+      {
+        "group": "fr",
+        "prompt": "Marie est arrivée mardi, Jean mercredi. Qui est arrivé en premier?\nA. Jean B. Marie C. les deux D. personne\nChoose A, B, C or D.",
+        "expected": "B",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "de",
+        "prompt": "Das Brot liegt im Schrank. Wo liegt es?\nA. auf dem Tisch B. im Auto C. im Schrank D. im Garten\nChoose A, B, C or D.",
+        "expected": "C",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "de",
+        "prompt": "Nina hat vier Münzen und gibt eine weg. Wie viele bleiben?\nA. eins B. zwei C. vier D. drei\nChoose A, B, C or D.",
+        "expected": "D",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "it",
+        "prompt": "Il treno parte alle otto. Quando parte?\nA. alle otto B. alle nove C. alle sette D. a mezzogiorno\nChoose A, B, C or D.",
+        "expected": "A",
+        "predicted": "A",
+        "correct": true
+      },
+      {
+        "group": "it",
+        "prompt": "Marco ha una penna; Carla ne ha due. Chi ne ha di più?\nA. Marco B. Carla C. nessuno D. uguali\nChoose A, B, C or D.",
+        "expected": "B",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "pt",
+        "prompt": "O gato está atrás da porta. Onde está?\nA. na janela B. na cama C. atrás da porta D. na rua\nChoose A, B, C or D.",
+        "expected": "C",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "pt",
+        "prompt": "Rui tem cinco maçãs e come duas. Quantas restam?\nA. duas B. cinco C. quatro D. três\nChoose A, B, C or D.",
+        "expected": "D",
+        "predicted": "A",
+        "correct": false
+      }
+    ],
+    "performance": {
+      "trials": [
+        {
+          "ttft_seconds": 0.04107980999992833,
+          "decode_tokens_per_second": 68.56094063512616,
+          "prompt_tokens": 99,
+          "cache_bytes": 1818624
+        },
+        {
+          "ttft_seconds": 0.0652934859999732,
+          "decode_tokens_per_second": 70.28536939820265,
+          "prompt_tokens": 99,
+          "cache_bytes": 1818624
+        },
+        {
+          "ttft_seconds": 0.05025826399992184,
+          "decode_tokens_per_second": 69.59126752076061,
+          "prompt_tokens": 99,
+          "cache_bytes": 1818624
+        }
+      ],
+      "median_ttft_s": 0.05025826399992184,
+      "median_decode_tps": 69.59126752076061
+    }
+  },
+  "dynamic_int8": {
+    "scores": {
+      "finance": {
+        "correct": 3,
+        "total": 12
+      },
+      "multilingual": {
+        "correct": 3,
+        "total": 12
+      }
+    },
+    "choice_nll": 1.6771508492529392,
+    "responses": [
+      {
+        "group": "finance",
+        "prompt": "Revenue 125 and expenses 80. Profit?\nA. 45 B. 205 C. 80 D. 125\nChoose A, B, C or D.",
+        "expected": "A",
+        "predicted": "A",
+        "correct": true
+      },
+      {
+        "group": "finance",
+        "prompt": "Buy at 80 and sell at 100 without fees. Return?\nA. 20% B. 25% C. 80% D. 125%\nChoose A, B, C or D.",
+        "expected": "B",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "1000 at 5% simple annual interest for two years. End value?\nA. 1050 B. 1105 C. 1100 D. 1000\nChoose A, B, C or D.",
+        "expected": "C",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "Assets 900, liabilities 350. Equity?\nA. 1250 B. 350 C. 900 D. 550\nChoose A, B, C or D.",
+        "expected": "D",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "Cash flow 110 and capital expenditure 40. Free cash flow?\nA. 70 B. 150 C. 110 D. 40\nChoose A, B, C or D.",
+        "expected": "A",
+        "predicted": "C",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "A stock costs 50 and earns 5 per share. P/E?\nA. 5 B. 10 C. 50 D. 250\nChoose A, B, C or D.",
+        "expected": "B",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "A portfolio drops from 200 to 150. Drawdown?\nA. 33.3% B. 50% C. 25% D. 75%\nChoose A, B, C or D.",
+        "expected": "C",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "A bond price rises with fixed cash flows. Yield generally?\nA. rises B. stays constant C. doubles D. falls\nChoose A, B, C or D.",
+        "expected": "D",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "Nominal return 10%, inflation 0%. Real return?\nA. 10% B. 0% C. 100% D. -10%\nChoose A, B, C or D.",
+        "expected": "A",
+        "predicted": "A",
+        "correct": true
+      },
+      {
+        "group": "finance",
+        "prompt": "Two equally weighted assets return 4% and 8%. Portfolio return?\nA. 12% B. 6% C. 4% D. 8%\nChoose A, B, C or D.",
+        "expected": "B",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "finance",
+        "prompt": "A 100 principal earns 10% compounded twice. Value?\nA. 120 B. 110 C. 121 D. 100\nChoose A, B, C or D.",
+        "expected": "C",
+        "predicted": "C",
+        "correct": true
+      },
+      {
+        "group": "finance",
+        "prompt": "Market capitalization: 10 million shares at 3 dollars?\nA. 3 million B. 10 million C. 13 million D. 30 million\nChoose A, B, C or D.",
+        "expected": "D",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "en",
+        "prompt": "Mira put the key inside a blue box. Where is the key?\nA. blue box B. desk C. pocket D. shelf\nChoose A, B, C or D.",
+        "expected": "A",
+        "predicted": "A",
+        "correct": true
+      },
+      {
+        "group": "en",
+        "prompt": "Sam arrived before Lee. Who arrived first?\nA. Lee B. Sam C. both D. neither\nChoose A, B, C or D.",
+        "expected": "B",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "es",
+        "prompt": "Ana guardó el libro debajo de la mesa. ¿Dónde está?\nA. en la silla B. en la bolsa C. debajo de la mesa D. en la ventana\nChoose A, B, C or D.",
+        "expected": "C",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "es",
+        "prompt": "Luis tiene dos lápices y recibe uno más. ¿Cuántos tiene?\nA. uno B. dos C. cuatro D. tres\nChoose A, B, C or D.",
+        "expected": "D",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "fr",
+        "prompt": "Paul porte un manteau rouge. De quelle couleur est-il?\nA. rouge B. bleu C. vert D. noir\nChoose A, B, C or D.",
+        "expected": "A",
+        "predicted": "A",
+        "correct": true
+      },
+      {
+        "group": "fr",
+        "prompt": "Marie est arrivée mardi, Jean mercredi. Qui est arrivé en premier?\nA. Jean B. Marie C. les deux D. personne\nChoose A, B, C or D.",
+        "expected": "B",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "de",
+        "prompt": "Das Brot liegt im Schrank. Wo liegt es?\nA. auf dem Tisch B. im Auto C. im Schrank D. im Garten\nChoose A, B, C or D.",
+        "expected": "C",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "de",
+        "prompt": "Nina hat vier Münzen und gibt eine weg. Wie viele bleiben?\nA. eins B. zwei C. vier D. drei\nChoose A, B, C or D.",
+        "expected": "D",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "it",
+        "prompt": "Il treno parte alle otto. Quando parte?\nA. alle otto B. alle nove C. alle sette D. a mezzogiorno\nChoose A, B, C or D.",
+        "expected": "A",
+        "predicted": "A",
+        "correct": true
+      },
+      {
+        "group": "it",
+        "prompt": "Marco ha una penna; Carla ne ha due. Chi ne ha di più?\nA. Marco B. Carla C. nessuno D. uguali\nChoose A, B, C or D.",
+        "expected": "B",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "pt",
+        "prompt": "O gato está atrás da porta. Onde está?\nA. na janela B. na cama C. atrás da porta D. na rua\nChoose A, B, C or D.",
+        "expected": "C",
+        "predicted": "A",
+        "correct": false
+      },
+      {
+        "group": "pt",
+        "prompt": "Rui tem cinco maçãs e come duas. Quantas restam?\nA. duas B. cinco C. quatro D. três\nChoose A, B, C or D.",
+        "expected": "D",
+        "predicted": "A",
+        "correct": false
+      }
+    ],
+    "performance": {
+      "trials": [
+        {
+          "ttft_seconds": 0.020906070999899384,
+          "decode_tokens_per_second": 183.2878107502841,
+          "prompt_tokens": 99,
+          "cache_bytes": 1818624
+        },
+        {
+          "ttft_seconds": 0.02064123000013751,
+          "decode_tokens_per_second": 150.56926131264865,
+          "prompt_tokens": 99,
+          "cache_bytes": 1818624
+        },
+        {
+          "ttft_seconds": 0.029195041999855675,
+          "decode_tokens_per_second": 178.133567009719,
+          "prompt_tokens": 99,
+          "cache_bytes": 1818624
+        }
+      ],
+      "median_ttft_s": 0.020906070999899384,
+      "median_decode_tps": 178.133567009719
+    },
+    "engine": "fbgemm",
+    "top1_agreement": 0.9166666865348816,
+    "choice_agreement": 0.875,
+    "speed_ratio": 2.559711489039596,
+    "promote": false
+  },
+  "limitations": "24 independently authored forced-choice diagnostic prompts; no official benchmark, no free-response quality or investment suitability. 25% chance baseline per question. Latency excludes checkpoint loading and network; single request on host. Quantization in-memory only; original FP16 weights unchanged."
+}

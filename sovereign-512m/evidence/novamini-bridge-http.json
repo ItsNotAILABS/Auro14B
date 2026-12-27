@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checkpoint_sha256": "c6a003a88605693868fd66bd757ee29970961c18d1aba1d296da22088ee1699a",
+  "client": "NOVA checkpoint-client.mjs",
+  "raw_output": {
+    "answer": "Start by report by ",
+    "generated_tokens": 12,
+    "seconds": 0.28884416399978363,
+    "history_tokens": 0,
+    "model": {
+      "kernel_mode": "reference",
+      "model_id": "NOVA-MINI-25M-Recovery-v1",
+      "parameters": 25960960,
+      "checkpoint_sha256": "c6a003a88605693868fd66bd757ee29970961c18d1aba1d296da22088ee1699a",
+      "context": 512,
+      "weight_format": "float16",
+      "device": "cpu",
+      "research_alpha": true
+    },
+    "verified": false,
+    "warning": "Experimental native output; verify claims independently."
+  },
+  "limits": "Loopback HTTP, actual native checkpoint; not a hosted service or answer-quality certification."
+}

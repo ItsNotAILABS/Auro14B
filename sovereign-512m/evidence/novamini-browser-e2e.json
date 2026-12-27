@@ -1,0 +1,28 @@
+{
+  "schema": "auro.browser-e2e.v1",
+  "status": "PASS",
+  "chromium": "133.0.6943.0",
+  "receipt": {
+    "prompt_tokens": 144,
+    "generated_tokens": 2,
+    "ttft_ms": 17124.299999999814,
+    "decode_tps": 7.949125596166765,
+    "kernel": "fp16-storage/fp32-js-cpu",
+    "checkpoint_sha256": "c6a003a88605693868fd66bd757ee29970961c18d1aba1d296da22088ee1699a",
+    "artifact_sha256": "6f597b7dd9643cbced6cf8ee7096c05478853d31feb4f7397afcd167f70c8802",
+    "verified": false,
+    "question_sha256": "d902be1b4c70dc7047235fbce65cf19b48ae5f248753857cd0a55591d37b4df8",
+    "answer_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+    "local_evidence_sha256": "13d38ff10c9f54c420d10ba2c1d30c214a78e064c291eaaa642daca33705a5be",
+    "network_used": false,
+    "tool_executed": false,
+    "schema": "auro.generation-receipt.v1"
+  },
+  "rendered_receipt": "2 tokens \u00b7 7.95 tokens/s \u00b7 first token 17124 ms SHA-256 c6a003a88605693868fd66bd757ee29970961c18d1aba1d296da22088ee1699a",
+  "raw_answer": "2",
+  "external_requests": [],
+  "errors": [],
+  "encrypted_note_roundtrip": true,
+  "mobile_layout_no_horizontal_overflow": true,
+  "limits": "Local Chromium browser, imported user-held artifact; not live public weights, semantic quality or device-specific performance certification."
+}

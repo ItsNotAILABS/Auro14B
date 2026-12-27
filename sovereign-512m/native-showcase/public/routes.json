@@ -1,0 +1,10 @@
+[
+ ["gross_margin","(?:sales|revenue) @ (?:cost of goods sold|cogs|cost) @ (?:gross )?margin(?: as a percentage)?",["revenue","cost"]],
+ ["gross_margin","(?:gross )?margin (?:sales|revenue) @ (?:cost of goods sold|cogs|cost) @",["revenue","cost"]],
+ ["gross_margin","margen bruto ventas @ costo @",["revenue","cost"]],
+ ["pnl_before_fees","(?:profit|pnl) purchase @ sale @",["purchase","sale"]],
+ ["equity","equity assets @ liabilities @",["assets","liabilities"]],
+ ["loan_to_value","(?:ltv|loan to value) loan @ collateral @",["loan","collateral_value"]],
+ ["spread_bps","spread bid @ ask @",["bid","ask"]],
+ ["arithmetic","@ ([-+*/]) @",["a","op","b"]]
+]

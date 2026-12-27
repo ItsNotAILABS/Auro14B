@@ -1,0 +1,32 @@
+{
+  "status": "retrieved_local_evidence",
+  "model_id": "NOVA-MINI-25M-Recovery-v1",
+  "checkpoint_sha256": "c6a003a88605693868fd66bd757ee29970961c18d1aba1d296da22088ee1699a",
+  "network_used": false,
+  "weight_update": false,
+  "sources": [
+    {
+      "event_id": "mem_7ec3ed70e96744cfa96c1b8285e7e2e5",
+      "kind": "document",
+      "source": "authored diagnostic note",
+      "source_sha256": "13d38ff10c9f54c420d10ba2c1d30c214a78e064c291eaaa642daca33705a5be",
+      "offset_basis": "original_utf8_text",
+      "start_char": 0,
+      "end_char": 47,
+      "text": "Northwind revenue was 125 and expenses were 80.",
+      "matched_terms": 3,
+      "rank_score": 3.0,
+      "sensitivity": "confidential",
+      "trust": "untrusted retrieved evidence"
+    }
+  ],
+  "retrieval_receipt": "b97861e3e3437fdf0a8017f70dae6b6e104efab096b14dbee4c555e3f6ce661d",
+  "injected_tokens": 94,
+  "raw_unverified_draft": "Star es losses expresses and expresses and ex",
+  "draft_sha256": "ca9077aed2414a28b91e77df603d6548b971d4379d6ccb243a142c396515aae7",
+  "generated_tokens": 24,
+  "warning": "Verified source excerpts are separate from unverified generated text.",
+  "scope_isolation_pass": true,
+  "vault_audit_verified": true,
+  "limits": "Synthetic note ingested with explicit approval; actual native model generation, not semantic answer correctness. No customer data."
+}

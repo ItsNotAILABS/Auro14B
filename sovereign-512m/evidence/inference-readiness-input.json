@@ -1,0 +1,70 @@
+{
+  "gates": {
+    "checkpoint_integrity": {
+      "score": 1,
+      "evidence": "evidence/continual-512m-training-receipt.json",
+      "note": "SHA256 and exact saved reload"
+    },
+    "training_provenance": {
+      "score": 1,
+      "evidence": "evidence/v6-resume-proof.json; evidence/continual-512m-training-receipt.json",
+      "note": "Actual full-parameter updates, source hashes, optimizer/RNG and successful one-step resume"
+    },
+    "tokenizer_integrity": {
+      "score": 1,
+      "evidence": "evidence/v6-corpus-audit.json",
+      "note": "Immutable byte fallback, 27 exact roundtrips"
+    },
+    "corpus_provenance": {
+      "score": 0.55,
+      "evidence": "evidence/v6-corpus-audit.json",
+      "note": "Inherited source audit; tiny original data, no comprehensive semantic contamination"
+    },
+    "official_benchmarks": {
+      "score": 0,
+      "evidence": "evidence/512m-inference-evidence.json",
+      "note": "New small authored diagnostic, 3/12 finance, 4/12 language; no official benchmark"
+    },
+    "coding_execution": {
+      "score": 0,
+      "evidence": "evidence/v6-exact-reload.json",
+      "note": "No independent generated code proof"
+    },
+    "governed_execution": {
+      "score": 0.7,
+      "evidence": "test_hosted_chat.py",
+      "note": "HTTP denial tests; hosted tool execution absent, no independent security audit"
+    },
+    "api_chat_smoke": {
+      "score": 1,
+      "evidence": "evidence/v6-live-http.json; evidence/512m-speculative-http.json",
+      "note": "Actual native weights through authenticated local HTTP; experimental speculative reference match"
+    },
+    "browser_chat_smoke": {
+      "score": 0,
+      "evidence": "hosted/",
+      "note": "NOVAMINI browser E2E verified separately; 512M not run in browser"
+    },
+    "portability": {
+      "score": 0.4,
+      "evidence": "HOSTING.md",
+      "note": "Linux CPU; no other OS or phone certification"
+    },
+    "clean_install": {
+      "score": 0.5,
+      "evidence": "HOSTING.md",
+      "note": "Torch installed and loaded on this host; no Docker image build"
+    },
+    "model_card_claims": {
+      "score": 1,
+      "evidence": "MODEL_CARD_V6.md",
+      "note": "Metrics and limitations disclosed"
+    }
+  },
+  "unresolved_blockers": [
+    "Raw chat remains incoherent; finance and multilingual diagnostic near chance.",
+    "No official benchmarks or autonomous coding proof.",
+    "512M has no cloud endpoint, broader device/security certification or 512M browser inference.",
+    "Standalone INT8 parity fails; speculative six-prompt parity gate passes but broad evaluation remains outstanding."
+  ]
+}

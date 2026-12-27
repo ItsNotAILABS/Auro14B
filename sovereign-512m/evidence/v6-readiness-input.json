@@ -1,0 +1,70 @@
+{
+  "gates": {
+    "checkpoint_integrity": {
+      "score": 1,
+      "evidence": "evidence/continual-512m-training-receipt.json",
+      "note": "SHA256 and exact saved reload"
+    },
+    "training_provenance": {
+      "score": 1,
+      "evidence": "evidence/v6-resume-proof.json; evidence/continual-512m-training-receipt.json",
+      "note": "Actual full-parameter updates, source hashes, optimizer/RNG and successful one-step resume"
+    },
+    "tokenizer_integrity": {
+      "score": 1,
+      "evidence": "evidence/v6-corpus-audit.json",
+      "note": "Immutable byte fallback, 27 exact roundtrips"
+    },
+    "corpus_provenance": {
+      "score": 0.55,
+      "evidence": "evidence/v6-corpus-audit.json",
+      "note": "Inherited source audit; tiny original data, no comprehensive semantic contamination"
+    },
+    "official_benchmarks": {
+      "score": 0,
+      "evidence": "evidence/v6-exact-reload.json",
+      "note": "Only limited held-out diagnostics; no official evaluation this cycle"
+    },
+    "coding_execution": {
+      "score": 0,
+      "evidence": "evidence/v6-exact-reload.json",
+      "note": "No independent generated code proof"
+    },
+    "governed_execution": {
+      "score": 0.7,
+      "evidence": "test_hosted_chat.py",
+      "note": "HTTP denial tests; hosted tool execution absent, no independent security audit"
+    },
+    "api_chat_smoke": {
+      "score": 1,
+      "evidence": "evidence/v6-live-http.json",
+      "note": "Actual native model through authenticated local HTTP"
+    },
+    "browser_chat_smoke": {
+      "score": 0,
+      "evidence": "hosted/",
+      "note": "Not browser-certified"
+    },
+    "portability": {
+      "score": 0.4,
+      "evidence": "HOSTING.md",
+      "note": "Linux CPU; no other OS or phone certification"
+    },
+    "clean_install": {
+      "score": 0.5,
+      "evidence": "HOSTING.md",
+      "note": "Torch installed and loaded on this host; no Docker image build"
+    },
+    "model_card_claims": {
+      "score": 1,
+      "evidence": "MODEL_CARD_V6.md",
+      "note": "Metrics and limitations disclosed"
+    }
+  },
+  "unresolved_blockers": [
+    "Raw chat remains incoherent; Spanish held-out language regression.",
+    "No official benchmarks or autonomous coding proof.",
+    "No multi-platform deployment or security certification.",
+    "No fused mode passed all performance and parity thresholds."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "auro.browser-fp16.v1",
+  "model_id": "NOVA-MINI-25M-Recovery-v1",
+  "parameters": 25960960,
+  "checkpoint_sha256": "c6a003a88605693868fd66bd757ee29970961c18d1aba1d296da22088ee1699a",
+  "tokenizer_sha256": "ec0011c52b64cd90153afea9c278a5a9903c3f7a8babc8ad6533efceb750593b",
+  "artifact_sha256": "6f597b7dd9643cbced6cf8ee7096c05478853d31feb4f7397afcd167f70c8802",
+  "artifact_bytes": 51971668,
+  "file": "NOVA-MINI-25M-Recovery-v1.auro",
+  "format": "FP16 storage / FP32 browser CPU; no quantization beyond original FP16 checkpoint"
+}
