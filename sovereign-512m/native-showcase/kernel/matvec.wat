@@ -1,5 +1,5 @@
 (module
-  (memory (export "memory") 1 2048)
+  (memory (export "memory") 1 32768)
   (func (export "matvec") (param $w i32) (param $x i32) (param $y i32) (param $n i32) (param $rows i32)
     (local $r i32) (local $j i32) (local $stride i32) (local $wp i32) (local $sum v128) (local $a v128) (local $b v128) (local $c v128) (local $d v128)
     (local.set $stride (i32.shl (local.get $n) (i32.const 2)))

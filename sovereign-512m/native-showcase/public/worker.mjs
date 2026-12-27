@@ -1,9 +1,9 @@
-import {loadArtifact,sha256} from './runtime.mjs';
+import {loadArchive,loadArtifact,sha256} from './runtime.mjs';
 let model=null,busy=false;
 self.onmessage=async ({data:m})=>{
  if(busy){self.postMessage({type:'error',message:'Worker busy'});return}busy=true;
  try {
-  if(m.type==='load'){model=null;model=await loadArtifact(m.buffer,m.release);self.postMessage({type:'loaded',model:model.release});}
+  if(m.type==='load'){model=null;model=m.files?await loadArchive(m.files,m.layout):await loadArtifact(m.buffer,m.release);self.postMessage({type:'loaded',model:model.release});}
   else if(m.type==='generate'){
    if(!model)throw Error('Import verified weights first');
    const ids=model.prompt(m.question,m.history,m.evidence||'');

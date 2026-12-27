@@ -91,3 +91,40 @@ export class NativeModel{
   return {answer:this.t.decode(output),token_ids:output,prompt_tokens:ids.length,generated_tokens:output.length,ttft_ms:first,decode_tps:output.length>1?(output.length-1)*1000/Math.max(1,decodeMs):null,kernel:this.kernel,checkpoint_sha256:this.release.checkpoint_sha256,artifact_sha256:this.release.artifact_sha256,verified:false}
  }
 }
+
+// Private releases only. Authenticate every file before expanding any deflate stream.
+// Read raw tensor ranges from a fixed map. No pickle interpreter or dynamic code.
+export async function loadArchive(files,desc){
+ const {config:c,layout,parts}=desc;
+ if(files.length===1){
+  if(files[0].size!==desc.size||await sha256(await files[0].arrayBuffer())!==desc.artifact_sha256)throw Error('Wrong release ZIP');
+ }else{
+  if(!parts.length||files.length!==parts.length)throw Error('Select all three parts');
+  files.sort((a,b)=>a.name.localeCompare(b.name));
+  for(const [i,f] of files.entries())if(f.size!==parts[i].bytes||await sha256(await f.arrayBuffer())!==parts[i].sha256)throw Error('Wrong archive part '+i);
+ }
+ const zip=new Blob(files);
+ function inflate([start,length]){return zip.slice(start,start+length).stream().pipeThrough(new DecompressionStream('deflate-raw'))}
+ const tokenizer=new Tokenizer(await new Response(inflate(desc.tokenizer)).json());
+ const simd=await createSIMD(c.estimated_parameters),w=new Map(),lut=Float32Array.from({length:65536},(_,i)=>fp16(i));
+ let pos=0,index=0,n=0,low=-1;
+ const reader=inflate(desc.weights).getReader();
+ while(true){
+  const {value:bytes,done}=await reader.read();if(done)break;
+  let i=0;
+  while(i<bytes.length&&index<layout.length){
+   const [key,start,count]=layout[index];
+   if(pos+i<start){i=Math.min(bytes.length,start-pos);continue}
+   if(!w.has(key))w.set(key,simd.allocate(count));
+   const dest=w.get(key);
+   if(low!==-1){dest[n++]=lut[low+256*bytes[i++]];low=-1}
+   const end=Math.min(bytes.length-1,i+2*(count-n));
+   for(;i<end;i+=2)dest[n++]=lut[bytes[i]+256*bytes[i+1]];
+   if(n===count){n=0;index++}
+   else if(i<bytes.length)low=bytes[i++];
+  }
+  pos+=bytes.length;
+ }
+ if(index!==layout.length||pos!==desc.weights[2])throw Error('Incomplete tensor stream');
+ return new NativeModel(c,w,tokenizer,{model_id:c.model_id,parameters:c.estimated_parameters,checkpoint_sha256:desc.checkpoint_sha256,artifact_sha256:desc.artifact_sha256},simd)
+}
