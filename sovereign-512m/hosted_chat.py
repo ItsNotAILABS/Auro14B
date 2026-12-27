@@ -16,7 +16,16 @@ class Engine:
         self.torch=torch;self.digest=_sha256_file(checkpoint)
         if not hmac.compare_digest(self.digest,expected_sha):raise ValueError('Checkpoint does not match configured SHA256')
         self.model,self.tokenizer,meta,_=load_model(checkpoint,'cpu')
-        if kernel!='reference':
+        self.draft=None
+        if kernel=='speculative-int8-fp32':
+            from speculative_cpu import pack_dynamic
+            gate=json.loads((ROOT/'evidence'/'512m-speculative-cpu.json').read_text())
+            if not gate.get('passed') or gate['checkpoint_sha256']!=self.digest or gate['threads']!=torch.get_num_threads():
+                raise ValueError('Speculative experiment requires its pinned, matching six-thread parity receipt')
+            if 'fbgemm' not in torch.backends.quantized.supported_engines:raise ValueError('FBGEMM unavailable')
+            torch.backends.quantized.engine='fbgemm'
+            self.draft,_,_,_=load_model(checkpoint,'cpu');pack_dynamic(self.draft)
+        elif kernel!='reference':
             from auro_foundry.cpu_kernels import optimize_cpu
             optimize_cpu(self.model,kernel)
         self.meta={'kernel_mode':kernel,'model_id':meta['model_id'],'parameters':meta['parameters'],'checkpoint_sha256':self.digest,'context':self.model.config.max_seq_len,'weight_format':meta['weight_format'],'device':'cpu','research_alpha':True}
@@ -32,9 +41,15 @@ class Engine:
             if len(pair)+len(recent)>limit:break
             recent=pair+recent
         ids=prefix+recent+current;start=time.monotonic()
-        with self.torch.inference_mode():g=m.generate(self.torch.tensor([ids]),max_new_tokens=new_tokens,temperature=0,top_k=None,top_p=None,repetition_penalty=1.,eos_token_id=t.eos_id)
-        generated=g[0,len(ids):].tolist()
-        return {'answer':t.decode(generated),'generated_tokens':len(generated),'seconds':time.monotonic()-start,'history_tokens':len(recent),'model':self.meta,'verified':False,'warning':'Experimental native output; verify claims independently.'}
+        stats=None
+        with self.torch.inference_mode():
+            if self.draft is not None:
+                from speculative_cpu import greedy_speculate
+                generated,stats=greedy_speculate(m,self.draft,ids,max_new_tokens=new_tokens,eos=t.eos_id)
+            else:
+                g=m.generate(self.torch.tensor([ids]),max_new_tokens=new_tokens,temperature=0,top_k=None,top_p=None,repetition_penalty=1.,eos_token_id=t.eos_id)
+                generated=g[0,len(ids):].tolist()
+        return {'answer':t.decode(generated),'generated_tokens':len(generated),'seconds':time.monotonic()-start,'history_tokens':len(recent),'model':self.meta,'speculation':stats,'verified':False,'warning':'Experimental native output; verify claims independently.'}
 class Server(ThreadingHTTPServer):
     daemon_threads=True;request_queue_size=8
     def __init__(self,addr,engine,token,origin):
@@ -95,3 +110,4 @@ def main():
     with Server((a.host,a.port),engine,token,origin) as srv:
         print('AURO native CPU chat is ready',flush=True);srv.serve_forever()
 if __name__=='__main__':main()
+

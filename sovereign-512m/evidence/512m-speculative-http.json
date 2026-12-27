@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "checkpoint_sha256": "61117c286685c87b760e8ea49d1002c91b747ecd5b6baa087f212b65455d27ec",
+  "authenticated_model_http": 200,
+  "unauthenticated_http": 401,
+  "wrong_origin_http": 403,
+  "chat_http": 200,
+  "matched_expected_reference": true,
+  "raw_output": {
+    "answer": "A successful test to send ",
+    "generated_tokens": 16,
+    "seconds": 3.255535927999972,
+    "history_tokens": 0,
+    "model": {
+      "kernel_mode": "speculative-int8-fp32",
+      "model_id": "AURO-Sovereign-512M-Continual-v6",
+      "parameters": 512024064,
+      "checkpoint_sha256": "61117c286685c87b760e8ea49d1002c91b747ecd5b6baa087f212b65455d27ec",
+      "context": 512,
+      "weight_format": "float16",
+      "device": "cpu",
+      "research_alpha": true
+    },
+    "speculation": {
+      "proposed": 16,
+      "accepted": 16,
+      "target_calls": 4
+    },
+    "verified": false,
+    "warning": "Experimental native output; verify claims independently."
+  },
+  "limits": "Loopback HTTP on test host; not cloud or production model certification."
+}

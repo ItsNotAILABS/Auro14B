@@ -1,0 +1,30 @@
+(module
+  (memory (export "memory") 1 2048)
+  (func (export "matvec") (param $w i32) (param $x i32) (param $y i32) (param $n i32) (param $rows i32)
+    (local $r i32) (local $j i32) (local $stride i32) (local $wp i32) (local $sum v128) (local $a v128) (local $b v128) (local $c v128) (local $d v128)
+    (local.set $stride (i32.shl (local.get $n) (i32.const 2)))
+    (local.set $wp (local.get $w))
+    (block $exit
+      (loop $row
+        (br_if $exit (i32.ge_u (local.get $r) (local.get $rows)))
+        (local.set $j (i32.const 0))
+        (local.set $a (v128.const f32x4 0 0 0 0))
+        (local.set $b (v128.const f32x4 0 0 0 0))
+        (local.set $c (v128.const f32x4 0 0 0 0))
+        (local.set $d (v128.const f32x4 0 0 0 0))
+        (block $dotexit
+          (loop $dot
+            (br_if $dotexit (i32.ge_u (local.get $j) (local.get $stride)))
+            (local.set $a (f32x4.add (local.get $a) (f32x4.mul (v128.load (i32.add (local.get $wp) (local.get $j))) (v128.load (i32.add (local.get $x) (local.get $j))))))
+            (local.set $b (f32x4.add (local.get $b) (f32x4.mul (v128.load offset=16 (i32.add (local.get $wp) (local.get $j))) (v128.load offset=16 (i32.add (local.get $x) (local.get $j))))))
+            (local.set $c (f32x4.add (local.get $c) (f32x4.mul (v128.load offset=32 (i32.add (local.get $wp) (local.get $j))) (v128.load offset=32 (i32.add (local.get $x) (local.get $j))))))
+            (local.set $d (f32x4.add (local.get $d) (f32x4.mul (v128.load offset=48 (i32.add (local.get $wp) (local.get $j))) (v128.load offset=48 (i32.add (local.get $x) (local.get $j))))))
+            (local.set $j (i32.add (local.get $j) (i32.const 64)))
+            (br $dot)))
+        (local.set $sum (f32x4.add (f32x4.add (local.get $a) (local.get $b)) (f32x4.add (local.get $c) (local.get $d))))
+        (f32.store (i32.add (local.get $y) (i32.shl (local.get $r) (i32.const 2)))
+          (f32.add (f32.add (f32x4.extract_lane 0 (local.get $sum)) (f32x4.extract_lane 1 (local.get $sum))) (f32.add (f32x4.extract_lane 2 (local.get $sum)) (f32x4.extract_lane 3 (local.get $sum)))))
+        (local.set $wp (i32.add (local.get $wp) (local.get $stride)))
+        (local.set $r (i32.add (local.get $r) (i32.const 1)))
+        (br $row))))
+)

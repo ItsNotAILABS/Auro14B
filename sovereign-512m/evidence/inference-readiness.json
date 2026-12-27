@@ -1,0 +1,132 @@
+{
+  "claim_boundary": {
+    "readiness_is_benchmark_accuracy": false,
+    "readiness_is_intelligence_percentage": false,
+    "ready_requires_no_unresolved_blockers": true
+  },
+  "critical_gates": [
+    "api_chat_smoke",
+    "checkpoint_integrity",
+    "clean_install",
+    "corpus_provenance",
+    "governed_execution",
+    "official_benchmarks",
+    "tokenizer_integrity",
+    "training_provenance"
+  ],
+  "failed_critical_gates": [
+    "clean_install",
+    "corpus_provenance",
+    "governed_execution",
+    "official_benchmarks"
+  ],
+  "gates": {
+    "api_chat_smoke": {
+      "critical": true,
+      "evidence": "evidence/v6-live-http.json; evidence/512m-speculative-http.json",
+      "note": "Actual native weights through authenticated local HTTP; experimental speculative reference match",
+      "passes_threshold": true,
+      "score": 1.0,
+      "weight": 0.07
+    },
+    "browser_chat_smoke": {
+      "critical": false,
+      "evidence": "hosted/",
+      "note": "NOVAMINI browser E2E verified separately; 512M not run in browser",
+      "passes_threshold": false,
+      "score": 0.0,
+      "weight": 0.05
+    },
+    "checkpoint_integrity": {
+      "critical": true,
+      "evidence": "evidence/continual-512m-training-receipt.json",
+      "note": "SHA256 and exact saved reload",
+      "passes_threshold": true,
+      "score": 1.0,
+      "weight": 0.14
+    },
+    "clean_install": {
+      "critical": true,
+      "evidence": "HOSTING.md",
+      "note": "Torch installed and loaded on this host; no Docker image build",
+      "passes_threshold": false,
+      "score": 0.5,
+      "weight": 0.06
+    },
+    "coding_execution": {
+      "critical": false,
+      "evidence": "evidence/v6-exact-reload.json",
+      "note": "No independent generated code proof",
+      "passes_threshold": false,
+      "score": 0.0,
+      "weight": 0.08
+    },
+    "corpus_provenance": {
+      "critical": true,
+      "evidence": "evidence/v6-corpus-audit.json",
+      "note": "Inherited source audit; tiny original data, no comprehensive semantic contamination",
+      "passes_threshold": false,
+      "score": 0.55,
+      "weight": 0.08
+    },
+    "governed_execution": {
+      "critical": true,
+      "evidence": "test_hosted_chat.py",
+      "note": "HTTP denial tests; hosted tool execution absent, no independent security audit",
+      "passes_threshold": false,
+      "score": 0.7,
+      "weight": 0.1
+    },
+    "model_card_claims": {
+      "critical": false,
+      "evidence": "MODEL_CARD_V6.md",
+      "note": "Metrics and limitations disclosed",
+      "passes_threshold": true,
+      "score": 1.0,
+      "weight": 0.03
+    },
+    "official_benchmarks": {
+      "critical": true,
+      "evidence": "evidence/512m-inference-evidence.json",
+      "note": "New small authored diagnostic, 3/12 finance, 4/12 language; no official benchmark",
+      "passes_threshold": false,
+      "score": 0.0,
+      "weight": 0.13
+    },
+    "portability": {
+      "critical": false,
+      "evidence": "HOSTING.md",
+      "note": "Linux CPU; no other OS or phone certification",
+      "passes_threshold": false,
+      "score": 0.4,
+      "weight": 0.06
+    },
+    "tokenizer_integrity": {
+      "critical": true,
+      "evidence": "evidence/v6-corpus-audit.json",
+      "note": "Immutable byte fallback, 27 exact roundtrips",
+      "passes_threshold": true,
+      "score": 1.0,
+      "weight": 0.1
+    },
+    "training_provenance": {
+      "critical": true,
+      "evidence": "evidence/v6-resume-proof.json; evidence/continual-512m-training-receipt.json",
+      "note": "Actual full-parameter updates, source hashes, optimizer/RNG and successful one-step resume",
+      "passes_threshold": true,
+      "score": 1.0,
+      "weight": 0.1
+    }
+  },
+  "ready": false,
+  "receipt_sha256": "bf3a52fbdf2fdb9df7f457eaa44894f9c2919529629b78010297ddc39f506aae",
+  "schema": "auro.release-readiness.v1",
+  "threshold": 0.85,
+  "unresolved_blockers": [
+    "Raw chat remains incoherent; finance and multilingual diagnostic near chance.",
+    "No official benchmarks or autonomous coding proof.",
+    "512M has no cloud endpoint, broader device/security certification or 512M browser inference.",
+    "Standalone INT8 parity fails; speculative six-prompt parity gate passes but broad evaluation remains outstanding."
+  ],
+  "weighted_human_deliverable_readiness": 0.608
+}

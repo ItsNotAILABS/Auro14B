@@ -1,0 +1,119 @@
+{
+  "schema": "auro.browser-parity.v1",
+  "checkpoint_sha256": "c6a003a88605693868fd66bd757ee29970961c18d1aba1d296da22088ee1699a",
+  "artifact_sha256": "6f597b7dd9643cbced6cf8ee7096c05478853d31feb4f7397afcd167f70c8802",
+  "execution": "Node.js JavaScript CPU, same portable engine used by browser worker",
+  "node": "v24.24.0",
+  "load_ms": 1375.273064,
+  "tokenizer_cases": [
+    {
+      "text": "Hello, AURO.",
+      "parity": true
+    },
+    {
+      "text": "¿Qué es la inflación?",
+      "parity": true
+    },
+    {
+      "text": "こんにちは世界 🌎",
+      "parity": true
+    },
+    {
+      "text": "A\tB\n<assistant>",
+      "parity": true
+    },
+    {
+      "text": "Économie, finanzas, 日本語",
+      "parity": true
+    }
+  ],
+  "probes": [
+    {
+      "question": "What is profit?",
+      "full_vocab_max_abs_delta": 0.000003814697265625,
+      "greedy_tokens_exact": true,
+      "reference_tokens": [
+        96,
+        130,
+        311,
+        312,
+        48,
+        292,
+        48,
+        295
+      ],
+      "actual_tokens": [
+        96,
+        130,
+        311,
+        312,
+        48,
+        292,
+        48,
+        295
+      ],
+      "ttft_ms": 2927.7402460000003,
+      "decode_tps": 23.1235055567402,
+      "answer": "Profit is the"
+    },
+    {
+      "question": "¿Qué es una auditoría?",
+      "full_vocab_max_abs_delta": 0.0000057220458984375,
+      "greedy_tokens_exact": true,
+      "reference_tokens": [
+        563,
+        62,
+        48,
+        911,
+        48,
+        1206,
+        278,
+        613
+      ],
+      "actual_tokens": [
+        563,
+        62,
+        48,
+        911,
+        48,
+        1206,
+        278,
+        613
+      ],
+      "ttft_ms": 3587.091721999999,
+      "decode_tps": 29.051064612576425,
+      "answer": "No. La ganancia"
+    },
+    {
+      "question": "Comment vérifier une source?",
+      "full_vocab_max_abs_delta": 0.00000286102294921875,
+      "greedy_tokens_exact": true,
+      "reference_tokens": [
+        99,
+        682,
+        132,
+        48,
+        486,
+        48,
+        291,
+        350
+      ],
+      "actual_tokens": [
+        99,
+        682,
+        132,
+        48,
+        486,
+        48,
+        291,
+        350
+      ],
+      "ttft_ms": 4134.410067999997,
+      "decode_tps": 18.568453511070217,
+      "answer": "Start by repor"
+    }
+  ],
+  "integrity_rejected": true,
+  "passed": true,
+  "limits": "Three short greedy probes; no general quality or cross-device speed claim."
+}

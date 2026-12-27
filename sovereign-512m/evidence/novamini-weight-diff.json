@@ -1,0 +1,534 @@
+{
+  "schema": "auro.checkpoint-diff.v1",
+  "parent_sha256": "dac125ccdbc061ea1b271a2ecc3318474da42d70be45165014038acf5238bf24",
+  "child_sha256": "c6a003a88605693868fd66bd757ee29970961c18d1aba1d296da22088ee1699a",
+  "parent_step": 24,
+  "child_step": 60,
+  "parameters": 25960960,
+  "changed_parameters": 25579071,
+  "changed_fraction": 0.9852898737180752,
+  "fp16_value_rms_delta": 0.0006538733671857639,
+  "relative_l2_delta": 0.02086087789154483,
+  "max_abs_delta": 0.04931640625,
+  "tensors": [
+    {
+      "tensor": "token_embedding.weight",
+      "parameters": 786432,
+      "changed": 778587,
+      "fp16_value_rms_delta": 0.003265549420037337,
+      "max_abs_delta": 0.0302734375
+    },
+    {
+      "tensor": "layers.0.attention_norm.weight",
+      "parameters": 512,
+      "changed": 494,
+      "fp16_value_rms_delta": 0.01202818509486016,
+      "max_abs_delta": 0.0361328125
+    },
+    {
+      "tensor": "layers.0.attention.query.weight",
+      "parameters": 262144,
+      "changed": 258781,
+      "fp16_value_rms_delta": 0.00025285650331152276,
+      "max_abs_delta": 0.001190185546875
+    },
+    {
+      "tensor": "layers.0.attention.key.weight",
+      "parameters": 131072,
+      "changed": 129263,
+      "fp16_value_rms_delta": 0.0002587682032966512,
+      "max_abs_delta": 0.0010013580322265625
+    },
+    {
+      "tensor": "layers.0.attention.value.weight",
+      "parameters": 131072,
+      "changed": 129236,
+      "fp16_value_rms_delta": 0.00010469732511585064,
+      "max_abs_delta": 0.00046634674072265625
+    },
+    {
+      "tensor": "layers.0.attention.output.weight",
+      "parameters": 262144,
+      "changed": 258235,
+      "fp16_value_rms_delta": 9.906313252722376e-05,
+      "max_abs_delta": 0.000423431396484375
+    },
+    {
+      "tensor": "layers.0.mlp_norm.weight",
+      "parameters": 512,
+      "changed": 498,
+      "fp16_value_rms_delta": 0.013800864045850061,
+      "max_abs_delta": 0.0341796875
+    },
+    {
+      "tensor": "layers.0.mlp.gate.weight",
+      "parameters": 786432,
+      "changed": 775900,
+      "fp16_value_rms_delta": 0.00023150009582151713,
+      "max_abs_delta": 0.0012035369873046875
+    },
+    {
+      "tensor": "layers.0.mlp.up.weight",
+      "parameters": 786432,
+      "changed": 775891,
+      "fp16_value_rms_delta": 0.00021022877034481048,
+      "max_abs_delta": 0.001331329345703125
+    },
+    {
+      "tensor": "layers.0.mlp.down.weight",
+      "parameters": 786432,
+      "changed": 775997,
+      "fp16_value_rms_delta": 0.00020444342168995138,
+      "max_abs_delta": 0.0010328292846679688
+    },
+    {
+      "tensor": "layers.1.attention_norm.weight",
+      "parameters": 512,
+      "changed": 503,
+      "fp16_value_rms_delta": 0.009860602099959103,
+      "max_abs_delta": 0.02490234375
+    },
+    {
+      "tensor": "layers.1.attention.query.weight",
+      "parameters": 262144,
+      "changed": 256879,
+      "fp16_value_rms_delta": 0.0001420342149482879,
+      "max_abs_delta": 0.000946044921875
+    },
+    {
+      "tensor": "layers.1.attention.key.weight",
+      "parameters": 131072,
+      "changed": 128786,
+      "fp16_value_rms_delta": 0.0001447270729842238,
+      "max_abs_delta": 0.000751495361328125
+    },
+    {
+      "tensor": "layers.1.attention.value.weight",
+      "parameters": 131072,
+      "changed": 128418,
+      "fp16_value_rms_delta": 0.00010750201893888169,
+      "max_abs_delta": 0.00055694580078125
+    },
+    {
+      "tensor": "layers.1.attention.output.weight",
+      "parameters": 262144,
+      "changed": 257763,
+      "fp16_value_rms_delta": 3.541185705062637e-05,
+      "max_abs_delta": 0.000171661376953125
+    },
+    {
+      "tensor": "layers.1.mlp_norm.weight",
+      "parameters": 512,
+      "changed": 512,
+      "fp16_value_rms_delta": 0.019613830508572013,
+      "max_abs_delta": 0.04931640625
+    },
+    {
+      "tensor": "layers.1.mlp.gate.weight",
+      "parameters": 786432,
+      "changed": 773517,
+      "fp16_value_rms_delta": 0.00013726140533344445,
+      "max_abs_delta": 0.00063323974609375
+    },
+    {
+      "tensor": "layers.1.mlp.up.weight",
+      "parameters": 786432,
+      "changed": 773450,
+      "fp16_value_rms_delta": 0.00013530595461041058,
+      "max_abs_delta": 0.000789642333984375
+    },
+    {
+      "tensor": "layers.1.mlp.down.weight",
+      "parameters": 786432,
+      "changed": 773809,
+      "fp16_value_rms_delta": 4.9143199363202874e-05,
+      "max_abs_delta": 0.000225067138671875
+    },
+    {
+      "tensor": "layers.2.attention_norm.weight",
+      "parameters": 512,
+      "changed": 502,
+      "fp16_value_rms_delta": 0.013570185961048259,
+      "max_abs_delta": 0.0419921875
+    },
+    {
+      "tensor": "layers.2.attention.query.weight",
+      "parameters": 262144,
+      "changed": 258668,
+      "fp16_value_rms_delta": 0.0002468389597413126,
+      "max_abs_delta": 0.0012054443359375
+    },
+    {
+      "tensor": "layers.2.attention.key.weight",
+      "parameters": 131072,
+      "changed": 129500,
+      "fp16_value_rms_delta": 0.00024336844293560442,
+      "max_abs_delta": 0.001064300537109375
+    },
+    {
+      "tensor": "layers.2.attention.value.weight",
+      "parameters": 131072,
+      "changed": 129239,
+      "fp16_value_rms_delta": 0.00016384378192857386,
+      "max_abs_delta": 0.0007493495941162109
+    },
+    {
+      "tensor": "layers.2.attention.output.weight",
+      "parameters": 262144,
+      "changed": 258602,
+      "fp16_value_rms_delta": 0.00017212647716764056,
+      "max_abs_delta": 0.00086212158203125
+    },
+    {
+      "tensor": "layers.2.mlp_norm.weight",
+      "parameters": 512,
+      "changed": 502,
+      "fp16_value_rms_delta": 0.013489701597021817,
+      "max_abs_delta": 0.03466796875
+    },
+    {
+      "tensor": "layers.2.mlp.gate.weight",
+      "parameters": 786432,
+      "changed": 776208,
+      "fp16_value_rms_delta": 0.000267873970615334,
+      "max_abs_delta": 0.001506805419921875
+    },
+    {
+      "tensor": "layers.2.mlp.up.weight",
+      "parameters": 786432,
+      "changed": 776435,
+      "fp16_value_rms_delta": 0.00021916054599230314,
+      "max_abs_delta": 0.00119781494140625
+    },
+    {
+      "tensor": "layers.2.mlp.down.weight",
+      "parameters": 786432,
+      "changed": 776330,
+      "fp16_value_rms_delta": 0.0002041508495245549,
+      "max_abs_delta": 0.000957489013671875
+    },
+    {
+      "tensor": "layers.3.attention_norm.weight",
+      "parameters": 512,
+      "changed": 500,
+      "fp16_value_rms_delta": 0.012871889746773967,
+      "max_abs_delta": 0.0419921875
+    },
+    {
+      "tensor": "layers.3.attention.query.weight",
+      "parameters": 262144,
+      "changed": 257433,
+      "fp16_value_rms_delta": 0.00016689660063679096,
+      "max_abs_delta": 0.000823974609375
+    },
+    {
+      "tensor": "layers.3.attention.key.weight",
+      "parameters": 131072,
+      "changed": 128895,
+      "fp16_value_rms_delta": 0.00015998360950637751,
+      "max_abs_delta": 0.000823974609375
+    },
+    {
+      "tensor": "layers.3.attention.value.weight",
+      "parameters": 131072,
+      "changed": 128857,
+      "fp16_value_rms_delta": 0.00014093008376850788,
+      "max_abs_delta": 0.0006799697875976562
+    },
+    {
+      "tensor": "layers.3.attention.output.weight",
+      "parameters": 262144,
+      "changed": 257827,
+      "fp16_value_rms_delta": 4.7463004404874803e-05,
+      "max_abs_delta": 0.0002193450927734375
+    },
+    {
+      "tensor": "layers.3.mlp_norm.weight",
+      "parameters": 512,
+      "changed": 504,
+      "fp16_value_rms_delta": 0.017930914602071413,
+      "max_abs_delta": 0.046875
+    },
+    {
+      "tensor": "layers.3.mlp.gate.weight",
+      "parameters": 786432,
+      "changed": 773790,
+      "fp16_value_rms_delta": 0.0001507202002257747,
+      "max_abs_delta": 0.00070953369140625
+    },
+    {
+      "tensor": "layers.3.mlp.up.weight",
+      "parameters": 786432,
+      "changed": 773892,
+      "fp16_value_rms_delta": 0.0001494161369368552,
+      "max_abs_delta": 0.00070953369140625
+    },
+    {
+      "tensor": "layers.3.mlp.down.weight",
+      "parameters": 786432,
+      "changed": 773671,
+      "fp16_value_rms_delta": 6.352272255093271e-05,
+      "max_abs_delta": 0.000316619873046875
+    },
+    {
+      "tensor": "layers.4.attention_norm.weight",
+      "parameters": 512,
+      "changed": 502,
+      "fp16_value_rms_delta": 0.013925983807346595,
+      "max_abs_delta": 0.0400390625
+    },
+    {
+      "tensor": "layers.4.attention.query.weight",
+      "parameters": 262144,
+      "changed": 258785,
+      "fp16_value_rms_delta": 0.00025019616182951973,
+      "max_abs_delta": 0.0012054443359375
+    },
+    {
+      "tensor": "layers.4.attention.key.weight",
+      "parameters": 131072,
+      "changed": 129358,
+      "fp16_value_rms_delta": 0.000259861198149755,
+      "max_abs_delta": 0.0012140274047851562
+    },
+    {
+      "tensor": "layers.4.attention.value.weight",
+      "parameters": 131072,
+      "changed": 129408,
+      "fp16_value_rms_delta": 0.0001732348691979966,
+      "max_abs_delta": 0.0007171630859375
+    },
+    {
+      "tensor": "layers.4.attention.output.weight",
+      "parameters": 262144,
+      "changed": 258593,
+      "fp16_value_rms_delta": 0.00017599992788391164,
+      "max_abs_delta": 0.0007762908935546875
+    },
+    {
+      "tensor": "layers.4.mlp_norm.weight",
+      "parameters": 512,
+      "changed": 504,
+      "fp16_value_rms_delta": 0.013910560207827067,
+      "max_abs_delta": 0.0322265625
+    },
+    {
+      "tensor": "layers.4.mlp.gate.weight",
+      "parameters": 786432,
+      "changed": 775953,
+      "fp16_value_rms_delta": 0.000272910557680906,
+      "max_abs_delta": 0.0015726089477539062
+    },
+    {
+      "tensor": "layers.4.mlp.up.weight",
+      "parameters": 786432,
+      "changed": 775898,
+      "fp16_value_rms_delta": 0.00023223823480422986,
+      "max_abs_delta": 0.0011138916015625
+    },
+    {
+      "tensor": "layers.4.mlp.down.weight",
+      "parameters": 786432,
+      "changed": 775552,
+      "fp16_value_rms_delta": 0.00021572595484398396,
+      "max_abs_delta": 0.001140594482421875
+    },
+    {
+      "tensor": "layers.5.attention_norm.weight",
+      "parameters": 512,
+      "changed": 502,
+      "fp16_value_rms_delta": 0.011732788419324137,
+      "max_abs_delta": 0.041015625
+    },
+    {
+      "tensor": "layers.5.attention.query.weight",
+      "parameters": 262144,
+      "changed": 256696,
+      "fp16_value_rms_delta": 0.00014987326923371092,
+      "max_abs_delta": 0.0013580322265625
+    },
+    {
+      "tensor": "layers.5.attention.key.weight",
+      "parameters": 131072,
+      "changed": 128582,
+      "fp16_value_rms_delta": 0.00015074241893112234,
+      "max_abs_delta": 0.000751495361328125
+    },
+    {
+      "tensor": "layers.5.attention.value.weight",
+      "parameters": 131072,
+      "changed": 128710,
+      "fp16_value_rms_delta": 0.00012987882919761876,
+      "max_abs_delta": 0.0005950927734375
+    },
+    {
+      "tensor": "layers.5.attention.output.weight",
+      "parameters": 262144,
+      "changed": 257879,
+      "fp16_value_rms_delta": 4.571304673589563e-05,
+      "max_abs_delta": 0.00023651123046875
+    },
+    {
+      "tensor": "layers.5.mlp_norm.weight",
+      "parameters": 512,
+      "changed": 507,
+      "fp16_value_rms_delta": 0.017386531432014147,
+      "max_abs_delta": 0.046875
+    },
+    {
+      "tensor": "layers.5.mlp.gate.weight",
+      "parameters": 786432,
+      "changed": 774054,
+      "fp16_value_rms_delta": 0.0001585782967307042,
+      "max_abs_delta": 0.00074005126953125
+    },
+    {
+      "tensor": "layers.5.mlp.up.weight",
+      "parameters": 786432,
+      "changed": 773688,
+      "fp16_value_rms_delta": 0.00015475904411792288,
+      "max_abs_delta": 0.0008392333984375
+    },
+    {
+      "tensor": "layers.5.mlp.down.weight",
+      "parameters": 786432,
+      "changed": 774395,
+      "fp16_value_rms_delta": 7.211543201032562e-05,
+      "max_abs_delta": 0.0003147125244140625
+    },
+    {
+      "tensor": "layers.6.attention_norm.weight",
+      "parameters": 512,
+      "changed": 496,
+      "fp16_value_rms_delta": 0.013296789306875513,
+      "max_abs_delta": 0.0380859375
+    },
+    {
+      "tensor": "layers.6.attention.query.weight",
+      "parameters": 262144,
+      "changed": 258713,
+      "fp16_value_rms_delta": 0.0002615581959970508,
+      "max_abs_delta": 0.00115203857421875
+    },
+    {
+      "tensor": "layers.6.attention.key.weight",
+      "parameters": 131072,
+      "changed": 129531,
+      "fp16_value_rms_delta": 0.0002681304176381237,
+      "max_abs_delta": 0.00113677978515625
+    },
+    {
+      "tensor": "layers.6.attention.value.weight",
+      "parameters": 131072,
+      "changed": 129328,
+      "fp16_value_rms_delta": 0.00019904922902817037,
+      "max_abs_delta": 0.0008592605590820312
+    },
+    {
+      "tensor": "layers.6.attention.output.weight",
+      "parameters": 262144,
+      "changed": 258597,
+      "fp16_value_rms_delta": 0.00019634466987786313,
+      "max_abs_delta": 0.00086212158203125
+    },
+    {
+      "tensor": "layers.6.mlp_norm.weight",
+      "parameters": 512,
+      "changed": 508,
+      "fp16_value_rms_delta": 0.015575778442006007,
+      "max_abs_delta": 0.0400390625
+    },
+    {
+      "tensor": "layers.6.mlp.gate.weight",
+      "parameters": 786432,
+      "changed": 775932,
+      "fp16_value_rms_delta": 0.0002825932913149706,
+      "max_abs_delta": 0.0013866424560546875
+    },
+    {
+      "tensor": "layers.6.mlp.up.weight",
+      "parameters": 786432,
+      "changed": 775628,
+      "fp16_value_rms_delta": 0.00024919118295217436,
+      "max_abs_delta": 0.0013666152954101562
+    },
+    {
+      "tensor": "layers.6.mlp.down.weight",
+      "parameters": 786432,
+      "changed": 775512,
+      "fp16_value_rms_delta": 0.00022856272814544433,
+      "max_abs_delta": 0.001051187515258789
+    },
+    {
+      "tensor": "layers.7.attention_norm.weight",
+      "parameters": 512,
+      "changed": 504,
+      "fp16_value_rms_delta": 0.013652634706248262,
+      "max_abs_delta": 0.041015625
+    },
+    {
+      "tensor": "layers.7.attention.query.weight",
+      "parameters": 262144,
+      "changed": 258309,
+      "fp16_value_rms_delta": 0.00016617869479007352,
+      "max_abs_delta": 0.00072479248046875
+    },
+    {
+      "tensor": "layers.7.attention.key.weight",
+      "parameters": 131072,
+      "changed": 128957,
+      "fp16_value_rms_delta": 0.00016977806831160126,
+      "max_abs_delta": 0.0012664794921875
+    },
+    {
+      "tensor": "layers.7.attention.value.weight",
+      "parameters": 131072,
+      "changed": 128870,
+      "fp16_value_rms_delta": 0.00015393747087598137,
+      "max_abs_delta": 0.0006866455078125
+    },
+    {
+      "tensor": "layers.7.attention.output.weight",
+      "parameters": 262144,
+      "changed": 257920,
+      "fp16_value_rms_delta": 5.284357723980583e-05,
+      "max_abs_delta": 0.00023651123046875
+    },
+    {
+      "tensor": "layers.7.mlp_norm.weight",
+      "parameters": 512,
+      "changed": 499,
+      "fp16_value_rms_delta": 0.02042727323019442,
+      "max_abs_delta": 0.04833984375
+    },
+    {
+      "tensor": "layers.7.mlp.gate.weight",
+      "parameters": 786432,
+      "changed": 773946,
+      "fp16_value_rms_delta": 0.0001666583239246213,
+      "max_abs_delta": 0.00083160400390625
+    },
+    {
+      "tensor": "layers.7.mlp.up.weight",
+      "parameters": 786432,
+      "changed": 773546,
+      "fp16_value_rms_delta": 0.0001642048656308656,
+      "max_abs_delta": 0.00080108642578125
+    },
+    {
+      "tensor": "layers.7.mlp.down.weight",
+      "parameters": 786432,
+      "changed": 774331,
+      "fp16_value_rms_delta": 8.925997258219765e-05,
+      "max_abs_delta": 0.00048065185546875
+    },
+    {
+      "tensor": "final_norm.weight",
+      "parameters": 512,
+      "changed": 504,
+      "fp16_value_rms_delta": 0.00726643657766177,
+      "max_abs_delta": 0.0185546875
+    }
+  ],
+  "limits": "Stored weights compared after both are rounded to FP16 to isolate changes at export precision; tied head counted once. Does not prove model performance, exact training causality or behavior."
+}
