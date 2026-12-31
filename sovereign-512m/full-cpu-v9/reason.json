@@ -1,0 +1,25 @@
+{
+  "parameters": 264906,
+  "selected_epoch": 2,
+  "majority": "divide",
+  "scores": {
+    "train": {
+      "total": 4678,
+      "correct": 3770,
+      "baseline": 1737,
+      "loss": 0.5808071494102478
+    },
+    "dev": {
+      "total": 879,
+      "correct": 648,
+      "baseline": 352,
+      "loss": 0.8845861554145813
+    },
+    "test": {
+      "total": 574,
+      "correct": 387,
+      "baseline": 183,
+      "loss": 0.9040254950523376
+    }
+  }
+}
