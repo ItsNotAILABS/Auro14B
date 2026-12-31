@@ -1,0 +1,158 @@
+{
+  "parameters": 512024064,
+  "changed": 476268673,
+  "tensors_changed": 164,
+  "parent": "908f064799a08eb7f7ac3916e7f4b61b3bb1851a1136d136752bf9f8d7431de5",
+  "weights": "f6cbd1c1598316a6644738381378d0e08e2ab717cb9a92ab0dba546899641993",
+  "sha256": "22f0debac82aec90385228598e5b8a6f1ae8530d8f6bb909bccdce6eddfbcb26",
+  "optimizer_steps": 20,
+  "bank_cursor": 4,
+  "targets": 2407,
+  "domain_updates": [
+    {
+      "step": 1,
+      "domain": "finance",
+      "source": "a68fd13e9a2e3601a55b15b8c05b7edcb7b3fb72e90c0051f1f31aa388c93974",
+      "nll": 4.994337558746338,
+      "gradient_norm": 18.727676391601562,
+      "targets": 120,
+      "seconds": 20.699530124664307
+    },
+    {
+      "step": 2,
+      "domain": "coding",
+      "source": "b2fd60591bd8c36482b8673e75d3087d11d2f90c72f3123c9d0096ef1885f95d",
+      "nll": 7.656903266906738,
+      "gradient_norm": 39.335166931152344,
+      "targets": 81,
+      "seconds": 4.201519250869751
+    },
+    {
+      "step": 3,
+      "domain": "en",
+      "source": "c87999a183b61ddde16e9bf2844466fa41290f0174485e0772952de71d02dac7",
+      "nll": 4.8739447593688965,
+      "gradient_norm": 19.672792434692383,
+      "targets": 71,
+      "seconds": 18.004788160324097
+    },
+    {
+      "step": 4,
+      "domain": "es",
+      "source": "20b0eb67c547effb0e17af10c498afbe7e89278d0c30694b6c0905e67fa56b5c",
+      "nll": 10.521081924438477,
+      "gradient_norm": 87.98910522460938,
+      "targets": 122,
+      "seconds": 10.146894454956055
+    },
+    {
+      "step": 5,
+      "domain": "finance",
+      "source": "b8de71b3d527c3bb86aadb748f9e4d97a1d498c57fb46af8b484c4cd7c41e5fb",
+      "nll": 4.316495418548584,
+      "gradient_norm": 18.20775032043457,
+      "targets": 124,
+      "seconds": 17.549441814422607
+    },
+    {
+      "step": 6,
+      "domain": "coding",
+      "source": "86f17bbb7b3d738dc1e3df7fd60dab5a08847f04cb92a524b61c506df899cf72",
+      "nll": 6.285894870758057,
+      "gradient_norm": 19.3178768157959,
+      "targets": 136,
+      "seconds": 14.597324132919312
+    },
+    {
+      "step": 7,
+      "domain": "fr",
+      "source": "c242d5d79e3a1e928b95f66ae3e7511e86d32159c4125e12e5b0087e2bc57c80",
+      "nll": 4.669256210327148,
+      "gradient_norm": 16.101348876953125,
+      "targets": 89,
+      "seconds": 19.14924120903015
+    },
+    {
+      "step": 8,
+      "domain": "de",
+      "source": "d81d933dff414246c732579f5c38392b89ac33bf220a9d235e2ec5fe75707d7e",
+      "nll": 5.041806697845459,
+      "gradient_norm": 17.84107780456543,
+      "targets": 102,
+      "seconds": 10.277973890304565
+    },
+    {
+      "step": 9,
+      "domain": "finance",
+      "source": "c06247c5c0f11b96d46c4d5f74a47147a0f7fecf989ffad43398ec4e608ff2e5",
+      "nll": 5.3526530265808105,
+      "gradient_norm": 20.75429916381836,
+      "targets": 88,
+      "seconds": 7.497555494308472
+    },
+    {
+      "step": 10,
+      "domain": "coding",
+      "source": "0c7a88fffcd5a94285422bf27168e6a33b75bf579abc9faefae6bcd3a01a5517",
+      "nll": 4.637619495391846,
+      "gradient_norm": 15.616497039794922,
+      "targets": 132,
+      "seconds": 10.167441129684448
+    },
+    {
+      "step": 11,
+      "domain": "en",
+      "source": "7827d9ae122464e026dba91a35e2faa805e8f7017e5dddd2ce9721f16fa8da16",
+      "nll": 3.816629648208618,
+      "gradient_norm": 14.572129249572754,
+      "targets": 123,
+      "seconds": 5.675383806228638
+    },
+    {
+      "step": 12,
+      "domain": "es",
+      "source": "1ef96078275ecee5ec7d5a7607a15408b940273b1e0bac7729bc0fe1f271c46b",
+      "nll": 4.432437419891357,
+      "gradient_norm": 10.886065483093262,
+      "targets": 141,
+      "seconds": 6.9382102489471436
+    },
+    {
+      "step": 13,
+      "domain": "finance",
+      "source": "54248e725d63848c250a1fdbb795295b12883b396ac8cbaed7e9a5e115da3a31",
+      "nll": 4.636432647705078,
+      "gradient_norm": 16.054168701171875,
+      "targets": 74,
+      "seconds": 6.984303951263428
+    },
+    {
+      "step": 14,
+      "domain": "coding",
+      "source": "17c815ba7409e11b5716bcb66219c7e0f340d5eccda94294a3e72424f032766d",
+      "nll": 5.592131614685059,
+      "gradient_norm": 23.34200668334961,
+      "targets": 42,
+      "seconds": 6.854701280593872
+    },
+    {
+      "step": 15,
+      "domain": "fr",
+      "source": "922897db5f77b4ef7b89a6f46b23e45104fd492888a5d5075213d5a200ba42d8",
+      "nll": 4.93363094329834,
+      "gradient_norm": 20.338520050048828,
+      "targets": 51,
+      "seconds": 6.967928647994995
+    },
+    {
+      "step": 16,
+      "domain": "de",
+      "source": "af5f4380e1708bb724ececeae5dae376f46c1c009cb3467c254863b9deaa9458",
+      "nll": 4.068960189819336,
+      "gradient_norm": 15.869328498840332,
+      "targets": 58,
+      "seconds": 7.145318508148193
+    }
+  ],
+  "bank_hash": "58d20b61590fcc34e0a0a0eb5424fd2cbbde98b11f24eb69f9e87242e1c82e8b"
+}
