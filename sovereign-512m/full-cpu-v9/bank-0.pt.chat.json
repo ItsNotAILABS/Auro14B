@@ -1,0 +1,20 @@
+[
+  {
+    "question": "Hello! What can you do?",
+    "answer": "I can explain concepts, check the loan and revenue.",
+    "tokens": 27,
+    "ended": true
+  },
+  {
+    "question": "Hola, ¿cómo estás?",
+    "answer": "Soy AURO, un asistente de investigación.",
+    "tokens": 24,
+    "ended": true
+  },
+  {
+    "question": "Bonjour, comment ça va ?",
+    "answer": "Subtract checks plus pour deux plus plus",
+    "tokens": 28,
+    "ended": false
+  }
+]
