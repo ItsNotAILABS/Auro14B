@@ -1,0 +1,32 @@
+{
+  "AURO-512M-SFT-v7.pt": {
+    "targets": 555,
+    "nll": 5.031723092912554,
+    "token_hits": 145,
+    "python": {
+      "unconstrained": 0,
+      "forced_digit": 2,
+      "n": 4
+    },
+    "finance": {
+      "unconstrained": 0,
+      "forced_digit": 1,
+      "n": 4
+    }
+  },
+  "bank-0.pt": {
+    "targets": 555,
+    "nll": 4.2083162582672395,
+    "token_hits": 167,
+    "python": {
+      "unconstrained": 0,
+      "forced_digit": 1,
+      "n": 4
+    },
+    "finance": {
+      "unconstrained": 0,
+      "forced_digit": 1,
+      "n": 4
+    }
+  }
+}
