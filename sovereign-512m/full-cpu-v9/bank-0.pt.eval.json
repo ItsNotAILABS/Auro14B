@@ -1,0 +1,82 @@
+{
+  "finance": {
+    "nll": 4.000370502471924,
+    "correct": 49,
+    "targets": 171
+  },
+  "coding": {
+    "nll": 6.1420392990112305,
+    "correct": 10,
+    "targets": 78
+  },
+  "es": {
+    "nll": 3.581813097000122,
+    "correct": 51,
+    "targets": 126
+  },
+  "en": {
+    "nll": 3.535632848739624,
+    "correct": 22,
+    "targets": 48
+  },
+  "de": {
+    "nll": 4.150165557861328,
+    "correct": 20,
+    "targets": 80
+  },
+  "fr": {
+    "nll": 4.220019817352295,
+    "correct": 15,
+    "targets": 52
+  },
+  "probes": [
+    {
+      "question": "Python: len(set([3,3,7])) =",
+      "expected": 2,
+      "top_token": 96,
+      "digit_choice": 2
+    },
+    {
+      "question": "Python: sum([2,3,4]) =",
+      "expected": 9,
+      "top_token": 96,
+      "digit_choice": 1
+    },
+    {
+      "question": "Python: 19 // 4 =",
+      "expected": 4,
+      "top_token": 96,
+      "digit_choice": 2
+    },
+    {
+      "question": "Python: max([1,7,3]) =",
+      "expected": 7,
+      "top_token": 96,
+      "digit_choice": 1
+    },
+    {
+      "question": "Sales 9 minus cost 4. Gross profit?",
+      "expected": 5,
+      "top_token": 96,
+      "digit_choice": 2
+    },
+    {
+      "question": "Assets 8 and liabilities 6. Equity?",
+      "expected": 2,
+      "top_token": 96,
+      "digit_choice": 2
+    },
+    {
+      "question": "Price 3, quantity 2. Revenue?",
+      "expected": 6,
+      "top_token": 96,
+      "digit_choice": 1
+    },
+    {
+      "question": "Cash of 5 plus 3. Total?",
+      "expected": 8,
+      "top_token": 96,
+      "digit_choice": 1
+    }
+  ]
+}

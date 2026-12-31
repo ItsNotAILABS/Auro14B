@@ -1,0 +1,14 @@
+*.pt
+*.tmp
+*.gz
+*.parquet
+*.bank
+*.zip
+*.jsonl
+*.log
+*.part?
+*.partial
+finqa.json
+python*.rst
+__pycache__/
+tokenizer.json

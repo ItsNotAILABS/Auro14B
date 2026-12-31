@@ -1,0 +1,26 @@
+{
+  "en": {
+    "passages": 550000,
+    "duplicates": 1913,
+    "source": "382e7f6f09e488b24793a7f7cfc659879d5a22da2cf2efec6491665f0c019677",
+    "bank": "c2ce130c0f0707da538f6d48910cf378e21a50a4d851c8414109687b5a1529ed"
+  },
+  "es": {
+    "passages": 550000,
+    "duplicates": 2341,
+    "source": "905d5162b5b8fa45f50ea8371cd1b7f4c6510b43ab2e5e8f0fd247462d0be1cc",
+    "bank": "bba38392de44f2cf092f83722ef3dec01d8f0c68ca442f532651d5a9786dce37"
+  },
+  "pt": {
+    "passages": 550000,
+    "duplicates": 3901,
+    "source": "059136d457150f9c033a4bdfb7fbea2eef2b6e58e03e2c0cb8275144ce99fb34",
+    "bank": "352e8a0cd9966272a60cf798f68494918508b48f842efa4063647cb294837a97"
+  },
+  "fr": {
+    "passages": 550000,
+    "duplicates": 8041,
+    "source": "da77fab28b8ce151ebe14d5af0099270b73f54853993f1d4fe980b6b6fc0645b",
+    "bank": "232529f1006f80fe8ad31773bdf4fad83a5096286512cac1bb340d08a5eec278"
+  }
+}
